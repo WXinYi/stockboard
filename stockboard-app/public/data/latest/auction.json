@@ -1,216 +1,144 @@
 {
- "date": "2026-11-30",
+ "date": "2026-12-01",
  "generated_at": "09:25",
  "env": {
   "pass": true,
   "reasons": [
-   "环境正常"
+   "红盘占比 19% < 40% (参考)"
   ],
   "data": {
-   "strong": 56,
+   "strong": 32,
    "lbgd": 5,
    "capacity_ratio": null,
-   "red_ratio": 0.6682406076780949,
+   "red_ratio": 0.1947587849910661,
    "bid_count": [
-    271,
-    295,
+    180,
+    220,
     50,
-    49,
-    1
+    4,
+    4
    ],
-   "bid_total": "287亿",
-   "bid_total_prev": "102亿"
+   "bid_total": "221亿",
+   "bid_total_prev": "287亿"
   }
  },
  "boards": [
   {
-   "code": "801001",
-   "name": "芯片",
-   "burst": 133.4,
-   "amount": 5052386308.0,
-   "main_net": 263913226.0,
+   "code": "801045",
+   "name": "医药",
+   "burst": 19.6,
+   "amount": 572820226.0,
+   "main_net": -29135776.0,
    "src": "爆量+强度",
-   "strength": 2235.0
+   "strength": 1249.0
   },
   {
-   "code": "801351",
-   "name": "科创板",
-   "burst": 39.1,
-   "amount": 919213201.0,
-   "main_net": 39738926.0,
+   "code": "801723",
+   "name": "创新药",
+   "burst": 11.8,
+   "amount": 296165331.0,
+   "main_net": 8238820.0,
    "src": "爆量L1",
    "strength": 0.0
   },
   {
-   "code": "801660",
-   "name": "通信",
-   "burst": 33.0,
-   "amount": 693912697.0,
-   "main_net": 50100894.0,
-   "src": "爆量+强度",
-   "strength": 1037.0
-  },
-  {
-   "code": "801004",
-   "name": "锂电池",
-   "burst": 24.0,
-   "amount": 300524123.0,
-   "main_net": -5620356.0,
+   "code": "801073",
+   "name": "网络安全",
+   "burst": 7.1,
+   "amount": 151785882.0,
+   "main_net": 33954752.0,
    "src": "爆量L1",
    "strength": 0.0
   },
   {
-   "code": "801199",
-   "name": "汽车零部件",
-   "burst": 23.5,
-   "amount": 689223860.0,
-   "main_net": 27028240.0,
-   "src": "爆量L1",
-   "strength": 0.0
-  },
-  {
-   "code": "801159",
-   "name": "机器人概念",
-   "burst": 23.0,
-   "amount": 839389506.0,
-   "main_net": 58253608.0,
-   "src": "爆量+强度",
-   "strength": 879.0
-  },
-  {
-   "code": "801216",
-   "name": "PCB概念",
-   "burst": 22.9,
-   "amount": 1545974812.0,
-   "main_net": 55443801.0,
+   "code": "801369",
+   "name": "病毒防治",
+   "burst": 6.5,
+   "amount": 148812009.0,
+   "main_net": 13910279.0,
    "src": "爆量L1",
    "strength": 0.0
   },
   {
    "code": "801807",
    "name": "算力",
-   "burst": 22.8,
-   "amount": 779740763.0,
-   "main_net": 106636057.0,
-   "src": "爆量+强度",
-   "strength": 9054.0
-  },
-  {
-   "code": "801003",
-   "name": "5G",
-   "burst": 19.8,
-   "amount": 1383686930.0,
-   "main_net": 143085059.0,
+   "burst": 6.5,
+   "amount": 885885807.0,
+   "main_net": 8545105.0,
    "src": "爆量L1",
    "strength": 0.0
   },
   {
-   "code": "801584",
-   "name": "数字经济",
-   "burst": 18.3,
-   "amount": 529009304.0,
-   "main_net": 14336044.0,
+   "code": "801351",
+   "name": "科创板",
+   "burst": 6.0,
+   "amount": 133647691.0,
+   "main_net": -2066575.0,
    "src": "爆量L1",
    "strength": 0.0
   },
   {
-   "code": "803023",
-   "name": "AI应用",
-   "burst": 0.0,
-   "amount": 4761066301.0,
-   "main_net": 88981561.0,
-   "src": "强度",
-   "strength": 981.0
+   "code": "801718",
+   "name": "AI安全",
+   "burst": 5.6,
+   "amount": 84143989.0,
+   "main_net": 25267418.0,
+   "src": "爆量L1",
+   "strength": 0.0
   },
   {
-   "code": "801250",
-   "name": "并购重组",
-   "burst": 0.0,
-   "amount": 5628021681.0,
-   "main_net": 6027552.0,
-   "src": "强度",
-   "strength": 555.0
+   "code": "801004",
+   "name": "锂电池",
+   "burst": 5.0,
+   "amount": 73314196.0,
+   "main_net": -4417801.0,
+   "src": "爆量L1",
+   "strength": 0.0
   },
   {
-   "code": "801093",
-   "name": "天然气",
-   "burst": 0.0,
-   "amount": 325493556.0,
-   "main_net": 1126552.0,
-   "src": "强度",
-   "strength": 531.0
+   "code": "801020",
+   "name": "疫苗概念",
+   "burst": 5.0,
+   "amount": 50787858.0,
+   "main_net": -5591653.0,
+   "src": "爆量L1",
+   "strength": 0.0
   },
   {
-   "code": "801082",
-   "name": "ST摘帽",
-   "burst": 0.0,
-   "amount": 227281881.0,
-   "main_net": 4758595.0,
-   "src": "强度",
-   "strength": 515.0
+   "code": "801001",
+   "name": "芯片",
+   "burst": 4.3,
+   "amount": 1900896419.0,
+   "main_net": -54331966.0,
+   "src": "爆量L1",
+   "strength": 0.0
   },
   {
-   "code": "801053",
-   "name": "零售",
+   "code": "801100",
+   "name": "生育概念",
    "burst": 0.0,
-   "amount": 903277776.0,
-   "main_net": 13613422.0,
+   "amount": 365486995.0,
+   "main_net": 6643804.0,
    "src": "强度",
-   "strength": 402.0
+   "strength": 3.0
   },
   {
-   "code": "801359",
-   "name": "华为海思",
+   "code": "801418",
+   "name": "民营医院",
    "burst": 0.0,
-   "amount": 1012132048.0,
-   "main_net": 1351782.0,
+   "amount": 181751763.0,
+   "main_net": 3651676.0,
    "src": "强度",
-   "strength": 183.0
-  },
-  {
-   "code": "801964",
-   "name": "压缩机",
-   "burst": 0.0,
-   "amount": 292588989.0,
-   "main_net": 707398.0,
-   "src": "强度",
-   "strength": 128.0
-  },
-  {
-   "code": "801493",
-   "name": "光储充一体化",
-   "burst": 0.0,
-   "amount": 56523459.0,
-   "main_net": 3383419.0,
-   "src": "强度",
-   "strength": 110.0
-  },
-  {
-   "code": "801694",
-   "name": "非金属材料",
-   "burst": 0.0,
-   "amount": 547104155.0,
-   "main_net": 3937555.0,
-   "src": "强度",
-   "strength": 104.0
-  },
-  {
-   "code": "801433",
-   "name": "光学镜头",
-   "burst": 0.0,
-   "amount": 230468662.0,
-   "main_net": 5801232.0,
-   "src": "强度",
-   "strength": 98.0
+   "strength": -2.0
   }
  ],
  "strike": [
   {
-   "code": "002144",
-   "name": "宏达高科",
-   "height": 3,
+   "code": "603030",
+   "name": "全筑股份",
+   "height": 5,
    "status": "可做(接力)",
-   "reason": "龙头谱系[板块龙头(机器人概念)] 主线[机器人概念] 50只涨停, 封单 0.59亿",
+   "reason": "龙头谱系[空间锚(最高连板)] 5连板 | 算力主线空间龙, 封单 1.55亿；主线高位(秒板接力对象)",
    "tag": null,
    "bid_pct": null
   }
@@ -218,50 +146,50 @@
  "strike_watch": false,
  "bidrank": [
   {
-   "code": "603386",
-   "name": "骏亚科技",
+   "code": "603739",
+   "name": "蔚蓝生物",
    "height": 2,
-   "bid_pct": 9.77,
-   "turnover": 3.29
+   "bid_pct": 10.02,
+   "turnover": 4.73
+  },
+  {
+   "code": "000889",
+   "name": "中嘉博创",
+   "height": 3,
+   "bid_pct": 5.5,
+   "turnover": 4.08
   },
   {
    "code": "002872",
    "name": "天圣制药",
-   "height": 4,
-   "bid_pct": 3.14,
-   "turnover": 2.53
-  },
-  {
-   "code": "603051",
-   "name": "鹿山新材",
-   "height": 2,
-   "bid_pct": 10.02,
-   "turnover": 1.66
-  },
-  {
-   "code": "603960",
-   "name": "克来机电",
    "height": 5,
-   "bid_pct": 0.0,
-   "turnover": 1.56
+   "bid_pct": 1.38,
+   "turnover": 3.34
   },
   {
-   "code": "600280",
-   "name": "中央商场",
-   "height": 3,
-   "bid_pct": -4.99,
-   "turnover": 1.49
+   "code": "300047",
+   "name": "天源迪科",
+   "height": 2,
+   "bid_pct": 18.01,
+   "turnover": 2.98
+  },
+  {
+   "code": "002642",
+   "name": "荣联科技",
+   "height": 2,
+   "bid_pct": 6.25,
+   "turnover": 2.77
   }
  ],
  "regime": {
   "regime": "主线",
-  "relay": 0.4461538461538462,
+  "relay": 0.3501199040767386,
   "max_board": 5,
-  "top1_days": 2,
+  "top1_days": 1,
   "detail": [
-   "昨日再板率45%",
+   "昨日再板率35%",
    "最高5板",
-   "TOP1连续2日"
+   "TOP1连续1日"
   ]
  },
  "cycle": {
@@ -269,53 +197,35 @@
   "confidence": 7,
   "gate": "open",
   "mainlines": [
-   "算力",
    "机器人概念",
-   "芯片",
+   "算力",
+   "AI应用",
    "光通信",
-   "半导体设备",
-   "算力租赁"
+   "通信",
+   "工业母机"
   ],
   "leaders": [
    {
-    "code": "603960",
-    "name": "克来机电",
-    "pid": 6,
+    "code": "603030",
+    "name": "全筑股份",
+    "pid": 5,
     "role": "空间锚(最高连板)"
    },
    {
-    "code": "002197",
-    "name": "证通电子",
+    "code": "600520",
+    "name": "三佳科技",
     "pid": 3,
     "role": "总龙头"
    },
    {
-    "code": "600410",
-    "name": "华胜天成",
-    "pid": 1,
-    "role": "中军(算力)"
-   },
-   {
-    "code": "000889",
-    "name": "中嘉博创",
-    "pid": 2,
-    "role": "补涨/卡位(算力)"
-   },
-   {
-    "code": "002144",
-    "name": "宏达高科",
-    "pid": 3,
-    "role": "板块龙头(机器人概念)"
-   },
-   {
-    "code": "688585",
-    "name": "上纬新材",
+    "code": "300115",
+    "name": "长盈精密",
     "pid": 1,
     "role": "中军(机器人概念)"
    },
    {
-    "code": "603373",
-    "name": "安邦护卫",
+    "code": "603080",
+    "name": "新疆火炬",
     "pid": 2,
     "role": "补涨/卡位(机器人概念)"
    }
@@ -323,8 +233,8 @@
  },
  "empty_reason": "",
  "stats": {
-  "pool": 633,
-  "boards": 20,
+  "pool": 422,
+  "boards": 12,
   "genes": 0
  },
  "candidates": [],
