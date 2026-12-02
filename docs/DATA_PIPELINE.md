@@ -17,7 +17,7 @@ cron-job.org 触发 GitHub Actions → 生成静态 JSON → 提交到 `main` �
 | 09:26–14:51，20 班 | cron-job.org `workflow_dispatch crawl.yml`，body 含 `inputs.trigger_source=cron` | `crawl.yml` | 市场切片 + rank/midday/market 快照 |
 | 15:15 | cron-job.org `repository_dispatch: crawl-eod` | `crawl.yml` | close 全量快照 + 收盘数据定稿 |
 | 15:45 | cron-job.org job `8880763`，`repository_dispatch: crawl-cancel-check` | `crawl-cancel-alert.yml` | 掐班告警 |
-| 09:26–15:01 每 5 分钟 | cron-job.org `repository_dispatch: watchdog` | `watchdog.yml` | 关注选手即时钉钉 |
+| 09:26–15:01，实际检测窗口内每 5 分钟（50 班/日） | cron-job.org `repository_dispatch: watchdog`，按小时段拆 5 个 job（0926/0936-56、10 点、11:01-26、13 点、14 点、15:01 各一；2026-11-26 收窄，去掉午休与盘后 17 班空转） | `watchdog.yml` | 关注选手即时钉钉 |
 | 09:30 | cron-job.org `repository_dispatch: watchdog-open` | `watchdog.yml` | 开盘冲刺，50 秒/轮至 09:35 |
 
 `crawl.yml` 的 20 个定时 job 已统一带 `trigger_source=cron`，run-name 显示 `[cron]`；掐班告警只认这些定时班和 `crawl-eod`，不统计 push / 普通手动补跑。GitHub 原生 schedule 已停用（曾延迟到次日凌晨）。
@@ -96,7 +96,7 @@ A 股判定：6 位数字代码；港股为 5 位。两个共识页只在展示�
 - 每 5 分钟拉关注选手 rtV2 明细，新操作即时推钉钉；09:30–09:35 开盘冲刺。
 - 去重键：`(选手, 股票, 方向) + 成交次数`；次数增加补推“追加”。
 - 状态放 Actions cache `watchdog-state-*`，日报读同一状态，已推操作不重复响铃。
-- 关注名单单一真源：`jiarenmens/src/config/watched.py`，当前 9 人；前端 `FALLBACK_WATCHED` 仅旧缓存兜底。
+- 关注名单单一真源：`jiarenmens/src/config/watched.py`，当前 10 人（2026-12-02 加入 没有封不住的板 900329307）；前端 `FALLBACK_WATCHED` 仅旧缓存兜底。
 - 已删除过期 `fetch_base_player()` / 首班 seed 基线：per-player JSON 已下线，旧逻辑每早 9×3 次 404 空耗。
 - 只在工作日 09:26–15:05 执行，午休 11:30–13:00 不开机；连续 3 班全员失败推降级告警。
 
@@ -129,7 +129,7 @@ A 股判定：6 位数字代码；港股为 5 位。两个共识页只在展示�
 | 手动补跑采集 | `gh workflow run crawl.yml -f force_class=rank|midday|close|market` |
 | 只看某班日志 | `gh run view <run-id> --log` |
 | 改 cron-job.org | 用本机 API key；创建 `PUT /jobs`，更新 `PATCH /jobs/{id}`，body 包一层 `"job"` |
-| 改关注名单 | 只改 `jiarenmens/src/config/watched.py`，必要时同步前端冻结兜底 `FALLBACK_WATCHED` |
+| 改关注名单 | 只改 `jiarenmens/src/config/watched.py`；**新增成员必须同时在 `src/spiders/api_detail.py` 的 `NEW_USER_IDS` 登记公开 userId**（CI 无采集库可回退：缺它 watchdog 恒报“拉取失败”零推送，选手掉出五榜时 rank 班 `force_insert_watched` 直接抛错），并同步前端冻结兜底 `FALLBACK_WATCHED` 与人数锚定测试（`test_watched_single_source` / `test_shared_imports`）。置顶标记 `watched=true` 只由 09:26 rank 班写入，推送后次日榜单首班生效 |
 | 数据契约体检 | 见 `docs/OPTIMIZATION_PROGRESS.md` 的命令速查与当前验证 |
 
 禁止：手工编造 `tradeCount` / `tradedPlayerIds` / A 股统计；把 `market` 班当 `midday/close` 数据；用 `git add -A` 带进 untracked 文件。
@@ -149,7 +149,7 @@ A 股判定：6 位数字代码；港股为 5 位。两个共识页只在展示�
 4. S6 归档：G4 后整理历史文档；本文件与 `docs/OPTIMIZATION_PROGRESS.md` 已是当前状态入口。
 5. ~~cron-job.org 历史 `llm-1000` job `8489018`~~ **已确认删除**（2026-11-17 API 复查：cron-job 上已无任何 llm 任务，20 个采集班数量一一吻合；该 job 在重构 S3 外部 cron 清理时已删，本行此前记录滞后）。另有 4 个 disabled 的 AIStock 旧项目任务（7570116~7570130），与本项目无关，未动。
 
-6. `scripts/data_reconcile.py`（本地对账工具）自 2026-11-20 起无法加载：主流程与 `recompute_926` 仍调用已删除的 `xuangubao.fetch_broken_pool`、给已删除的 `sc._broken_map` 打桩，import 即报错。不影响生产，待拍板：删掉其炸板池依赖后修复，或整工具下线。
+6. ~~`scripts/data_reconcile.py`~~ **已下线**（2026-11-26 拍板）：9-14 对账巡检工具，使命已完成；其审计目标随后陆续下线（⑤⑥ 块与大模型卡），且自 11-20 起因调用已删的 `xuangubao` 模块无法加载、6 天无人察觉。历史在 git（复活做 DOM 对账时从历史取）。
 
 ## 10. 回滚点
 
