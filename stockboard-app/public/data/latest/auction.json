@@ -1,252 +1,252 @@
 {
- "date": "2026-12-03",
+ "date": "2026-12-04",
  "generated_at": "09:25",
  "env": {
   "pass": true,
   "reasons": [
-   "红盘占比 34% < 40% (参考)"
+   "环境正常"
   ],
   "data": {
-   "strong": 31,
-   "lbgd": 6,
+   "strong": 41,
+   "lbgd": 3,
    "capacity_ratio": null,
-   "red_ratio": 0.3356628547225752,
+   "red_ratio": 0.6261378413524057,
    "bid_count": [
-    166,
-    162,
+    175,
+    191,
     50,
-    32,
+    49,
     1
    ],
-   "bid_total": "169亿",
-   "bid_total_prev": "160亿"
+   "bid_total": "183亿",
+   "bid_total_prev": "169亿"
   }
  },
  "boards": [
   {
    "code": "801001",
    "name": "芯片",
-   "burst": 16.3,
-   "amount": 987668383.0,
-   "main_net": 18804326.0,
-   "src": "爆量L1",
-   "strength": 0.0
-  },
-  {
-   "code": "801062",
-   "name": "军工",
-   "burst": 11.8,
-   "amount": 420198862.0,
-   "main_net": 8890175.0,
-   "src": "爆量L1",
-   "strength": 0.0
-  },
-  {
-   "code": "801235",
-   "name": "化工",
-   "burst": 11.8,
-   "amount": 201937721.0,
-   "main_net": -34596536.0,
-   "src": "爆量L1",
-   "strength": 0.0
-  },
-  {
-   "code": "801055",
-   "name": "有机硅",
-   "burst": 7.0,
-   "amount": 65029090.0,
-   "main_net": -15790041.0,
-   "src": "爆量L1",
-   "strength": 0.0
-  },
-  {
-   "code": "801615",
-   "name": "民用爆破",
-   "burst": 6.0,
-   "amount": 65192533.0,
-   "main_net": -6783712.0,
+   "burst": 20.8,
+   "amount": 2814109396.0,
+   "main_net": 306251789.0,
    "src": "爆量L1",
    "strength": 0.0
   },
   {
    "code": "801584",
    "name": "数字经济",
-   "burst": 5.0,
-   "amount": 366052033.0,
-   "main_net": -50845745.0,
+   "burst": 19.4,
+   "amount": 672386215.0,
+   "main_net": 41248882.0,
+   "src": "爆量+强度",
+   "strength": 3987.0
+  },
+  {
+   "code": "801081",
+   "name": "证券",
+   "burst": 15.0,
+   "amount": 167350717.0,
+   "main_net": 24794312.0,
    "src": "爆量L1",
    "strength": 0.0
   },
   {
-   "code": "801460",
-   "name": "数据中心",
-   "burst": 4.8,
-   "amount": 362078536.0,
-   "main_net": -31963837.0,
+   "code": "801178",
+   "name": "储能",
+   "burst": 13.0,
+   "amount": 145867251.0,
+   "main_net": 23853901.0,
    "src": "爆量L1",
    "strength": 0.0
   },
   {
-   "code": "801119",
-   "name": "氟化工",
-   "burst": 4.6,
-   "amount": 85974308.0,
-   "main_net": -30823115.0,
-   "src": "爆量L1",
-   "strength": 0.0
-  },
-  {
-   "code": "801843",
-   "name": "商业航天",
-   "burst": 4.3,
-   "amount": 77863997.0,
-   "main_net": 8147072.0,
+   "code": "801062",
+   "name": "军工",
+   "burst": 12.3,
+   "amount": 574800400.0,
+   "main_net": 5446066.0,
    "src": "爆量L1",
    "strength": 0.0
   },
   {
    "code": "801128",
    "name": "国产软件",
-   "burst": 4.0,
-   "amount": 89487945.0,
-   "main_net": -1008529.0,
+   "burst": 12.3,
+   "amount": 463628789.0,
+   "main_net": -2427436.0,
+   "src": "爆量L1",
+   "strength": 0.0
+  },
+  {
+   "code": "801346",
+   "name": "智能电网",
+   "burst": 12.0,
+   "amount": 128422741.0,
+   "main_net": 14983096.0,
+   "src": "爆量L1",
+   "strength": 0.0
+  },
+  {
+   "code": "801073",
+   "name": "网络安全",
+   "burst": 11.6,
+   "amount": 410056591.0,
+   "main_net": -54866550.0,
+   "src": "爆量L1",
+   "strength": 0.0
+  },
+  {
+   "code": "801351",
+   "name": "科创板",
+   "burst": 11.1,
+   "amount": 685028024.0,
+   "main_net": 39593696.0,
    "src": "爆量L1",
    "strength": 0.0
   },
   {
    "code": "801270",
    "name": "基础建设",
-   "burst": 0.0,
-   "amount": 1046009567.0,
-   "main_net": 19097853.0,
-   "src": "强度",
-   "strength": 1005.0
-  },
-  {
-   "code": "801787",
-   "name": "实控人变更",
-   "burst": 0.0,
-   "amount": 609217932.0,
-   "main_net": 28028869.0,
-   "src": "强度",
-   "strength": 854.0
-  },
-  {
-   "code": "801464",
-   "name": "农业",
-   "burst": 0.0,
-   "amount": 863300149.0,
-   "main_net": 18750657.0,
-   "src": "强度",
-   "strength": 404.0
-  },
-  {
-   "code": "801606",
-   "name": "成渝经济圈",
-   "burst": 0.0,
-   "amount": 1911643.0,
-   "main_net": 759759.0,
-   "src": "强度",
-   "strength": 16.0
-  },
-  {
-   "code": "801920",
-   "name": "硫化物",
-   "burst": 0.0,
-   "amount": 108620294.0,
-   "main_net": 360999.0,
-   "src": "强度",
-   "strength": 11.0
-  },
-  {
-   "code": "801530",
-   "name": "中字头",
-   "burst": 0.0,
-   "amount": 484059067.0,
-   "main_net": 295451.0,
-   "src": "强度",
-   "strength": 2.0
-  },
-  {
-   "code": "801082",
-   "name": "ST摘帽",
-   "burst": 0.0,
-   "amount": 267645638.0,
-   "main_net": 6320203.0,
-   "src": "强度",
+   "burst": 11.0,
+   "amount": 130704901.0,
+   "main_net": 14761384.0,
+   "src": "爆量L1",
    "strength": 0.0
   },
   {
-   "code": "801241",
-   "name": "核污染概念",
+   "code": "803023",
+   "name": "AI应用",
    "burst": 0.0,
-   "amount": 107170320.0,
-   "main_net": 14173003.0,
+   "amount": 4250658460.0,
+   "main_net": 61788166.0,
    "src": "强度",
-   "strength": 0.0
+   "strength": 2396.0
   },
   {
-   "code": "801375",
-   "name": "新材料概念",
+   "code": "801313",
+   "name": "金融概念",
    "burst": 0.0,
-   "amount": 964801584.0,
-   "main_net": 7187476.0,
+   "amount": 2386487779.0,
+   "main_net": 21870973.0,
    "src": "强度",
-   "strength": 0.0
+   "strength": 528.0
   },
   {
-   "code": "801047",
-   "name": "钠电池",
+   "code": "801250",
+   "name": "并购重组",
    "burst": 0.0,
-   "amount": 537572930.0,
-   "main_net": 1143027.0,
+   "amount": 3226998626.0,
+   "main_net": 20434922.0,
    "src": "强度",
-   "strength": -2.0
+   "strength": 525.0
+  },
+  {
+   "code": "801273",
+   "name": "股权转让",
+   "burst": 0.0,
+   "amount": 3368993630.0,
+   "main_net": 7371315.0,
+   "src": "强度",
+   "strength": 524.0
+  },
+  {
+   "code": "801075",
+   "name": "自主可控",
+   "burst": 0.0,
+   "amount": 788671740.0,
+   "main_net": 14739671.0,
+   "src": "强度",
+   "strength": 107.0
+  },
+  {
+   "code": "801210",
+   "name": "操作系统",
+   "burst": 0.0,
+   "amount": 596704300.0,
+   "main_net": 22123372.0,
+   "src": "强度",
+   "strength": 98.0
+  },
+  {
+   "code": "801622",
+   "name": "跨境支付",
+   "burst": 0.0,
+   "amount": 1117773053.0,
+   "main_net": 24682050.0,
+   "src": "强度",
+   "strength": 89.0
+  },
+  {
+   "code": "801705",
+   "name": "超导概念",
+   "burst": 0.0,
+   "amount": 137018813.0,
+   "main_net": 2091780.0,
+   "src": "强度",
+   "strength": 87.0
+  },
+  {
+   "code": "801433",
+   "name": "光学镜头",
+   "burst": 0.0,
+   "amount": 91755052.0,
+   "main_net": 10419087.0,
+   "src": "强度",
+   "strength": 82.0
+  },
+  {
+   "code": "801788",
+   "name": "仪器仪表",
+   "burst": 0.0,
+   "amount": 155418715.0,
+   "main_net": 1117713.0,
+   "src": "强度",
+   "strength": 76.0
   }
  ],
  "strike": [
   {
-   "code": "002197",
-   "name": "证通电子",
-   "height": 6,
-   "status": "观察(只看最强)",
-   "reason": "龙头谱系[空间锚(最高连板)] 6连板 | 算力主线空间龙, 封单 0.06亿 | ⚠️封单衰减看分歧；逆市连板(火种观察) 6板",
-   "tag": null,
-   "bid_pct": null
-  },
-  {
    "code": "000158",
    "name": "常山北明",
-   "height": 5,
+   "height": 6,
    "status": "观察(只看最强)",
-   "reason": "龙头谱系[板块龙头(华为昇腾)] 主线[华为昇腾] 13只涨停, 封单 12.75亿；逆市连板(火种观察) 5板",
+   "reason": "龙头谱系[空间锚(最高连板)] 6连板 | AI应用主线空间龙, 封单 6.68亿；逆市连板(火种观察) 6板",
    "tag": null,
    "bid_pct": null
   },
   {
-   "code": "600410",
-   "name": "华胜天成",
+   "code": "000525",
+   "name": "红太阳",
+   "height": 3,
+   "status": "观察(只看最强)",
+   "reason": "龙头谱系[总龙头] 主线[化工] 22只涨停, 封单 0.80亿；逆市连板(火种观察) 3板",
+   "tag": null,
+   "bid_pct": null
+  },
+  {
+   "code": "600722",
+   "name": "金牛化工",
    "height": 1,
    "status": "观察(容量)",
-   "reason": "龙头谱系[中军(华为昇腾)] 成交 96.0亿 容量核心",
+   "reason": "龙头谱系[中军(化工)] 成交 16.1亿 容量核心",
    "tag": null,
    "bid_pct": null
   },
   {
-   "code": "002261",
-   "name": "拓维信息",
-   "height": 5,
-   "status": "观察(火种)",
-   "reason": "逆市连板(火种观察) 5板",
+   "code": "002388",
+   "name": "新亚制程",
+   "height": 2,
+   "status": "观察",
+   "reason": "龙头谱系[补涨/卡位(化工)] 龙头被关时的板块内补涨位",
    "tag": null,
    "bid_pct": null
   },
   {
-   "code": "603608",
-   "name": "天创股份",
-   "height": 4,
-   "status": "观察(火种)",
-   "reason": "逆市连板(火种观察) 4板",
+   "code": "603232",
+   "name": "格尔软件",
+   "height": 2,
+   "status": "观察(只看最强)",
+   "reason": "龙头谱系[板块龙头(量子科技)] 主线[量子科技] 14只涨停, 封单 0.72亿",
    "tag": null,
    "bid_pct": null
   }
@@ -254,50 +254,50 @@
  "strike_watch": true,
  "bidrank": [
   {
+   "code": "002767",
+   "name": "先锋电子",
+   "height": 2,
+   "bid_pct": 0.0,
+   "turnover": 4.19
+  },
+  {
+   "code": "603206",
+   "name": "嘉环科技",
+   "height": 2,
+   "bid_pct": 0.22,
+   "turnover": 2.05
+  },
+  {
+   "code": "002642",
+   "name": "荣联科技",
+   "height": 2,
+   "bid_pct": 1.59,
+   "turnover": 1.69
+  },
+  {
    "code": "000158",
    "name": "常山北明",
    "height": 5,
-   "bid_pct": 9.99,
-   "turnover": 6.26
+   "bid_pct": 4.29,
+   "turnover": 1.5
   },
   {
-   "code": "000544",
-   "name": "中原环保",
-   "height": 2,
-   "bid_pct": -1.37,
-   "turnover": 2.85
-  },
-  {
-   "code": "002197",
-   "name": "证通电子",
-   "height": 5,
-   "bid_pct": -4.07,
-   "turnover": 2.66
-  },
-  {
-   "code": "000716",
-   "name": "黑芝麻",
+   "code": "000525",
+   "name": "红太阳",
    "height": 3,
-   "bid_pct": 4.05,
-   "turnover": 2.2
-  },
-  {
-   "code": "603711",
-   "name": "香飘飘",
-   "height": 2,
-   "bid_pct": null,
-   "turnover": 1.7826358671270772
+   "bid_pct": 1.75,
+   "turnover": 1.35
   }
  ],
  "regime": {
-  "regime": "过渡",
-  "relay": 0.18461538461538463,
+  "regime": "主线",
+  "relay": 0.16470588235294117,
   "max_board": 5,
-  "top1_days": 2,
+  "top1_days": 3,
   "detail": [
-   "昨日再板率18%",
+   "昨日再板率16%",
    "最高5板",
-   "TOP1连续2日"
+   "TOP1连续3日"
   ]
  },
  "cycle": {
@@ -305,37 +305,55 @@
   "confidence": 7,
   "gate": "closed",
   "mainlines": [
-   "算力",
-   "华为昇腾",
-   "华为概念",
+   "化工",
+   "量子科技",
    "AI应用",
-   "机器人概念",
-   "商业航天"
+   "数字经济",
+   "基础建设",
+   "农业"
   ],
   "leaders": [
    {
-    "code": "002197",
-    "name": "证通电子",
+    "code": "000158",
+    "name": "常山北明",
     "pid": 6,
     "role": "空间锚(最高连板)"
    },
    {
-    "code": "000158",
-    "name": "常山北明",
-    "pid": 5,
-    "role": "板块龙头(华为昇腾)"
+    "code": "000525",
+    "name": "红太阳",
+    "pid": 3,
+    "role": "总龙头"
    },
    {
-    "code": "600410",
-    "name": "华胜天成",
+    "code": "600722",
+    "name": "金牛化工",
     "pid": 1,
-    "role": "中军(华为昇腾)"
+    "role": "中军(化工)"
+   },
+   {
+    "code": "002388",
+    "name": "新亚制程",
+    "pid": 2,
+    "role": "补涨/卡位(化工)"
+   },
+   {
+    "code": "603232",
+    "name": "格尔软件",
+    "pid": 2,
+    "role": "板块龙头(量子科技)"
+   },
+   {
+    "code": "688027",
+    "name": "国盾量子",
+    "pid": 1,
+    "role": "中军(量子科技)"
    }
   ]
  },
  "empty_reason": "",
  "stats": {
-  "pool": 362,
+  "pool": 489,
   "boards": 20,
   "genes": 0
  },
