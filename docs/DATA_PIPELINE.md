@@ -137,8 +137,8 @@ A 股判定：6 位数字代码；港股为 5 位。两个共识页只在展示�
 
 ## 8. 当前验证基线
 
-- 前端：`npx vitest run` → 269 passed（11-23 复核）；`npx vite build` 成功。
-- 后端：`/opt/homebrew/bin/python3.12 -m unittest discover -s scripts -p 'test_*.py'` → 312 tests OK (skipped=3)（11-25：287 + fmt_time 时区 4 + 人气榜下线锁 11 + runner 时区 10）。
+- 前端：`npx vitest run` → 269 passed（12-06 复核）；`npx vite build` 成功。
+- 后端：`/opt/homebrew/bin/python3.12 -m unittest discover -s scripts -p 'test_*.py'` → 324 tests OK (skipped=3)（12-06：287 + fmt_time 时区 4 + 人气榜下线锁 11 + runner 时区 10 + tradedPlayerIds 跨日 1 + 盯盘持仓成本 11）。
 - 系统 `python3` 是 3.9，跑全量会因 `dict | None` 报 import error；必须用 3.12。
 - CI：代码门禁 `test.yml` 覆盖 `jiarenmens/**/*.py`、`stockboard-app/src/**`、`scf/**`、`.github/workflows/*.yml`。门禁的单测输出先经 `sed` 把行首 `::` 改写成普通文本（2026-11-24）：被测代码走模拟失败路径时会打 `::error::`，runner 会把它收成注解，造成门禁全绿却挂红叉；`pipefail` 保住单测退出码。
 
