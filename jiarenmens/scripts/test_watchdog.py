@@ -172,8 +172,11 @@ class TestBuildMessage(unittest.TestCase):
         t_b = _t("000002", "买入", 1)
         data = {"900456476": {"name": "狼之行一", "ok": True, "trades": [t_a], "positions": []},
                 "900458047": {"name": "点火的佩斯", "ok": True, "trades": [t_b], "positions": []},
-                "900240956": {"name": "股得猫咛", "ok": True, "trades": [], "positions": []},
-                "900439290": {"name": "再也不硬抗了", "hidden": True}}
+                "900240956": {"name": "股得猫咛", "ok": True, "trades": [], "positions": []}}
+        # 隐藏号样例从在册名单里任取一位(build_message 只渲染名单成员): 900438148、900439290
+        # 两任固定样例已随名单移出而失效, 改为动态取, 名单再变不用改这里。
+        hid_zh, hid_nm = next((z, n) for z, n in watchdog.WATCHED_PLAYERS if z not in data)
+        data[hid_zh] = {"name": hid_nm, "hidden": True}
         new_mark = {"900456476": {id(t_a): False}}   # 只有甲有本轮新增
         msg = watchdog.build_message("2026-09-18", "10:00", data, new_mark, {})
         lines = msg.splitlines()
@@ -184,20 +187,21 @@ class TestBuildMessage(unittest.TestCase):
         self.assertNotIn("🆕", lines[i_b], "无新增的选手不标 🆕")
         self.assertTrue(any("🆕" in l and "买入" in l for l in lines[i_a:i_b]))
         self.assertTrue(any("💤 今日暂无操作" in l and "股得猫咛" in l for l in lines))
-        self.assertTrue(any("🔇 隐藏号今日暂无操作" in l and "再也不硬抗了" in l for l in lines))
+        self.assertTrue(any("🔇 隐藏号今日暂无操作" in l and hid_nm in l for l in lines))
 
     def test_hidden_player_with_trades_renders(self):
         """隐藏号调仓走流水通道(2026-11-07): 有当日操作时正常出卡带 🔇 角标,
         不进"暂无操作"脚注; 无 positions 也不叠页。"""
         t_h = {"stock_code": "600838", "stock_name": "上海九百", "direction": "买入",
                "trades_count": 1, "position_ratio": "9成以上", "price": 12.06}
-        # 隐藏号样例改用仍在名单中的 900439290（900438148 于 2026-11-14 由用户移出关注名单）
-        data = {"900439290": {"name": "再也不硬抗了", "hidden": True, "ok": True, "trades": [t_h]},
+        # 隐藏号样例从在册名单里动态取一位(固定样例 900438148/900439290 已先后随名单移出失效)
+        hid_zh, hid_nm = next((z, n) for z, n in watchdog.WATCHED_PLAYERS if z != "900240956")
+        data = {hid_zh: {"name": hid_nm, "hidden": True, "ok": True, "trades": [t_h]},
                 "900240956": {"name": "股得猫咛", "ok": True, "trades": [], "positions": []}}
-        new_mark = {"900439290": {id(t_h): False}}
+        new_mark = {hid_zh: {id(t_h): False}}
         msg = watchdog.build_message("2026-11-07", "10:00", data, new_mark, {})
         lines = msg.splitlines()
-        i_h = next(i for i, l in enumerate(lines) if "再也不硬抗了" in l)
+        i_h = next(i for i, l in enumerate(lines) if hid_nm in l)
         self.assertIn("🔇", lines[i_h], "隐藏号出卡带 🔇 角标")
         self.assertIn("🆕", lines[i_h])
         self.assertTrue(any("买入" in l and "上海九百" in l for l in lines[i_h:i_h+3]))
@@ -225,6 +229,86 @@ class TestBuildMessage(unittest.TestCase):
         self.assertEqual(by[("000530", "买入")]["position_ratio"], "2成")  # 最新档位先占位
         self.assertEqual(by[("000530", "卖出")]["trades_count"], 1)
         self.assertEqual(len(out), 2, "昨日行不入当日聚合")
+
+
+class TestCostSegment(unittest.TestCase):
+    """2026-12-03 推送带持仓成本: cbj=东财 App 成本价(摊薄口径); 清仓后接口清零 →
+    卖出回溯当日状态里上一班的成本快照; 隐藏号无持仓数据不猜。"""
+
+    @staticmethod
+    def _pos(code, cbj, rate="97.300333", yk=-4.56, hold=97):
+        return {"stock_code": code, "cost_price": cbj, "profit_ratio": yk,
+                "position_ratio": hold, "position_rate_detail": rate}
+
+    ZERO = {"stock_code": "002122", "cost_price": 0.0, "profit_ratio": 0.0,
+            "position_ratio": 0, "position_rate_detail": "0.000000"}
+
+    def test_持仓中_买入行带成本现仓浮盈(self):
+        seg = watchdog.cost_segment(_t("600410", "买入", 1, price=26.19), [self._pos("600410", 26.194)], None)
+        self.assertEqual(seg, "，持仓成本 26.194(现仓 97.3%，浮盈 -4.56%)")
+
+    def test_部分卖出_用剩余仓位的成本(self):
+        pos = self._pos("600103", 5.266, "19.079367", -32.78, 19)
+        seg = watchdog.cost_segment(_t("600103", "卖出", 1), [pos], None)
+        self.assertEqual(seg, "，持仓成本 5.266(现仓 19.1%，浮盈 -32.78%)")
+
+    def test_仓位精确值缺失_退回整数档(self):
+        pos = {"stock_code": "600410", "cost_price": 26.194, "profit_ratio": -4.56, "position_ratio": 97.0}
+        self.assertIn("现仓 97.0%", watchdog.cost_segment(_t("600410", "买入", 1), [pos], None))
+
+    def test_清仓卖出_用上一班快照算这一笔(self):
+        seg = watchdog.cost_segment(_t("002122", "卖出", 1, price=3.60), [self.ZERO], {"cbj": 4.110})
+        self.assertEqual(seg, "，清仓(成本 4.110，这笔 -12.4%)")
+
+    def test_清仓卖出_无快照只标已清仓(self):
+        self.assertEqual(watchdog.cost_segment(_t("002122", "卖出", 1, price=3.60), [], None), "，已清仓")
+
+    def test_隐藏号无持仓数据_不猜(self):
+        self.assertEqual(watchdog.cost_segment(_t("002122", "卖出", 1, price=3.60), None, None), "")
+
+    def test_状态快照_只记有仓位的行(self):
+        st = watchdog.fresh_state("2026-12-03")
+        watchdog.record_costs(st, {"900329307": {"name": "x", "ok": True, "trades": [], "positions": [
+            self._pos("600410", 26.194), self.ZERO]}})
+        self.assertEqual(st["cost"], {"900329307": {"600410": {"cbj": 26.194}}})
+        # 下一班该票清仓: 零仓尾仓不得覆盖上一班成本
+        watchdog.record_costs(st, {"900329307": {"ok": True, "trades": [], "positions": [
+            dict(self.ZERO, stock_code="600410")]}})
+        self.assertEqual(st["cost"]["900329307"]["600410"], {"cbj": 26.194})
+
+    def test_拉取失败的班不记快照(self):
+        st = watchdog.fresh_state("2026-12-03")
+        watchdog.record_costs(st, {"900329307": {"ok": False, "positions": [self._pos("600410", 26.194)]}})
+        self.assertEqual(st["cost"], {})
+
+    def test_上线首班_旧缓存状态无cost键不炸(self):
+        with tempfile.TemporaryDirectory() as td:
+            f = Path(td) / "st.json"
+            f.write_text(json.dumps({"date": "2026-12-03", "pushed": {}, "fails": 0, "alerted": 0}),
+                         encoding="utf-8")
+            self.assertEqual(watchdog.load_state("2026-12-03", f)["cost"], {})
+
+    def test_消息里每笔调仓带成本尾巴(self):
+        t_buy, t_sell = _t("600410", "买入", 1, price=26.19), _t("002122", "卖出", 1, price=3.60)
+        data = {"900456476": {"name": "狼之行一", "ok": True, "trades": [t_sell, t_buy],
+                              "positions": [self._pos("600410", 26.194), self.ZERO]}}
+        msg = watchdog.build_message("2026-12-03", "09:56", data,
+                                     {"900456476": {id(t_sell): False, id(t_buy): False}}, {},
+                                     {"900456476": {"002122": {"cbj": 4.110}}})
+        self.assertTrue(any("卖出" in l and "清仓(成本 4.110，这笔 -12.4%)" in l for l in msg.splitlines()))
+        self.assertTrue(any("买入" in l and "持仓成本 26.194(现仓 97.3%，浮盈 -4.56%)" in l
+                            for l in msg.splitlines()))
+
+    def test_同票先卖后买_持仓成本只标一次(self):
+        """月儿兰 12-03 实况: 华东重机当天既有卖出(4成)又有买入(1成), 两行是同一个仓位。"""
+        t_sell, t_buy = _t("002685", "卖出", 1, price=7.51), _t("002685", "买入", 1, price=7.50)
+        pos = self._pos("002685", 5.749, "11.504364", 30.63, 12)
+        data = {"900293400": {"name": "月儿兰", "ok": True, "trades": [t_sell, t_buy], "positions": [pos]}}
+        msg = watchdog.build_message("2026-12-03", "15:01", data, {}, {}, {})
+        lines = [l for l in msg.splitlines() if "002685" in l]   # 两条调仓行(卡片标题行不含票代码)
+        self.assertEqual(len(lines), 2)
+        self.assertEqual(sum("持仓成本 5.749" in l for l in lines), 1, "同一仓位不重复标成本")
+        self.assertIn("持仓成本", lines[0])            # 首次出现的那行带成本
 
 
 class TestHolidayCalendar(unittest.TestCase):

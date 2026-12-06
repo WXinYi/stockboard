@@ -18,9 +18,10 @@
     「成员 / 顺序 / 长度」类断言一律从真源 ``src/config/watched.py`` 取期望值
     （运行时对象 + AST 字面量双重比对），绝不写死名单字面量。因此真源名单
     经批准增删成员或调整顺序后，identity 与逐项对齐断言会**自动跟随**，
-    无需改测试。仅 ``test_baseline_snapshot_length10_first_id`` 把「10 人 /
-    首个 900456476」作为当前已批准基线快照单独锚定（2026-11-14 取消关注
-    900438148 后为 9 人，2026-12-02 加入 900329307 后为 10 人），用于捕捉「真源
+    无需改测试。仅 ``test_baseline_snapshot_length8_first_id`` 把当前「人数 /
+    首个 900456476」作为已批准基线快照单独锚定（2026-11-14 取消关注
+    900438148 后为 9 人，2026-12-02 加入 900329307 后为 10 人，2026-12-03 移出
+    900351276 / 900439290 后为 8 人），用于捕捉「真源
     本身被意外篡改」；它不是判定单一真源的
     唯一判据，核心判据是 identity + AST 守卫。若未来经批准变更名单，需
     同步更新该锚值（有意让它变红，提示复核）。
@@ -178,12 +179,12 @@ class TestWatchedSingleSourceIdentity(unittest.TestCase):
         self.assertEqual([zh for zh, _ in ps.WATCHED_PLAYERS],
                          [zh for zh, _ in expected], "id 顺序须逐项一致")
 
-    def test_baseline_snapshot_length10_first_id(self):
+    def test_baseline_snapshot_length8_first_id(self):
         """当前已批准基线快照（非单一真源唯一判据，见模块 docstring）。"""
         import player_snapshot as ps
         import src.config.watched as watched_mod
-        self.assertEqual(len(watched_mod.WATCHED_PLAYERS), 10,
-                         "2026-12-02 加入 900329307 后基线为 10 人")
+        self.assertEqual(len(watched_mod.WATCHED_PLAYERS), 8,
+                         "2026-12-03 移出 900351276 / 900439290 后基线为 8 人")
         self.assertEqual(watched_mod.WATCHED_PLAYERS[0][0], "900456476",
                          "首个 id = 置顶顺序首位")
         self.assertEqual(ps.WATCHED_PLAYERS[0][0], "900456476")

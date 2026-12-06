@@ -14,7 +14,10 @@
 - 不做首班线上底稿 seed: per-player JSON 已下线, 旧逻辑只会 404 空耗;
   当日操作一律按 state 去重, 状态只记本程序真正推过的笔数;
 - 连续 MAX_FAILS 班全员拉取失败 → 主动推"盯盘已降级"告警(不可无声断档), 任一班成功即复位;
-- 隐藏选手只读 visibility.is_hidden 跳过, 不回写状态(回写归快报/日报)。
+- 隐藏选手只读 visibility.is_hidden 跳过, 不回写状态(回写归快报/日报);
+- 每笔调仓尾部带持仓成本(2026-12-03): 持仓接口的 cbj 就是东财 App 显示的成本价, 每班本来
+  就在拉, 零额外请求。清仓后接口把 cbj 清零 → 当日状态里存"上一班成本快照", 卖出时用它算
+  这一笔的盈亏(口径详见 cost_segment)。
 
 用法(在 jiarenmens/ 目录):
     python scripts/watchdog.py                     # 正式: 检测+推送+叠加
@@ -63,7 +66,7 @@ HIDDEN_UIDS = {
     "900438148": "4208037210932556",  # 我嘚财富(08-30 起隐藏)
     # 2026-11-11: 东财现名"再也不硬抗了"(曾用名 兴奋之青果/我要再来一次, 10-15 起隐藏)。
     # userId 铁证(采集库)确认与武研琳(1407047413230182)是不同账号。
-    "900439290": "6487375946169702",  # 再也不硬抗了
+    "900439290": "6487375946169702",  # 再也不硬抗了(2026-12-03 移出名单, 备查)
     # 武研琳(900450475→1407047413230182)已于 11-11 经用户确认移出名单: 旧组合被东财
     # 删除(code=9061, 11-09 后生效), 新组合未公开无从恢复。历史 players 文件保留。
 }
@@ -115,7 +118,7 @@ def in_trading_window(now: datetime) -> bool:
 
 
 def fresh_state(date_str: str) -> dict:
-    return {"date": date_str, "pushed": {}, "fails": 0, "alerted": 0}
+    return {"date": date_str, "pushed": {}, "fails": 0, "alerted": 0, "cost": {}}
 
 
 def load_state(date_str: str, path: Path = STATE_FILE) -> dict:
@@ -129,6 +132,7 @@ def load_state(date_str: str, path: Path = STATE_FILE) -> dict:
     st.setdefault("pushed", {})
     st.setdefault("fails", 0)
     st.setdefault("alerted", 0)
+    st.setdefault("cost", {})   # 上线首班: Actions cache 里还是旧格式(无 cost 键)
     return st
 
 
@@ -268,9 +272,64 @@ def fetch_all(players, date_str: str) -> dict:
     return out
 
 
-def build_message(date_str: str, hhmm: str, data: dict, new_mark: dict, quotes: dict) -> str:
+def _pos_rate(pos) -> float:
+    """仓位%: 优先 positionRateDetail(精确到小数), 退回 holdPos(整数档); 零仓尾仓 → 0。"""
+    for key in ("position_rate_detail", "position_ratio"):
+        try:
+            v = float((pos or {}).get(key) or 0)
+        except (TypeError, ValueError):
+            v = 0.0
+        if v > 0:
+            return v
+    return 0.0
+
+
+def record_costs(st: dict, data: dict) -> None:
+    """把本班持仓的成本快照记进当日状态 st["cost"][zh][code] = {"cbj": 成本价}。
+    只记仍有仓位的行 —— 清仓后的零仓尾仓不覆盖, 上一班的成本留给卖出推送用。"""
+    for zh, o in data.items():
+        if o.get("err") or not o.get("ok", True):
+            continue
+        book = st.setdefault("cost", {}).setdefault(zh, {})
+        for p in o.get("positions") or []:
+            if _pos_rate(p) > 0 and p.get("cost_price"):
+                book[str(p.get("stock_code", ""))] = {"cbj": float(p["cost_price"])}
+
+
+def cost_segment(trade: dict, positions, last_cost) -> str:
+    """推送行尾的持仓成本段(2026-12-03)。
+
+    cbj 是东财 App 显示的成本价(摊薄口径): 新开仓 = 买入价含手续费; 同一只票反复
+    买卖过的会被已实现盈亏摊薄, 可能离最近买入价很远 —— 它回答"选手现在浮盈多少",
+    不回答"这波多少钱进的"(那是行内已有的成交价)。
+    * 仍有仓位 → 当前 cbj + 现仓% + 浮盈%;
+    * 卖出且已无仓位 → 接口已把 cbj 清零, 用上一班快照算"这一笔"; 没有快照(首班前
+      就清仓)只标"已清仓", 不臆造数字;
+    * positions 为 None = 隐藏号走流水通道无持仓数据 → 不推成本、不猜是否清仓。"""
+    if positions is None:
+        return ""
+    code = str(trade.get("stock_code", ""))
+    cur = next((p for p in positions if str(p.get("stock_code", "")) == code), None)
+    rate = _pos_rate(cur)
+    if cur is not None and rate > 0 and cur.get("cost_price"):
+        seg = f"，持仓成本 {float(cur['cost_price']):.3f}(现仓 {rate:.1f}%"
+        if cur.get("profit_ratio") is not None:
+            seg += f"，浮盈 {float(cur['profit_ratio']):+.2f}%"
+        return seg + ")"
+    if trade.get("direction") == "卖出":
+        cbj, price = (last_cost or {}).get("cbj"), trade.get("price")
+        if cbj and price:
+            chg = (float(price) - float(cbj)) / float(cbj) * 100
+            return f"，清仓(成本 {float(cbj):.3f}，这笔 {chg:+.1f}%)"
+        return "，已清仓"
+    return ""
+
+
+def build_message(date_str: str, hhmm: str, data: dict, new_mark: dict, quotes: dict,
+                  costs: dict | None = None) -> str:
     """全员关注列表格式(快报同款): 有今日操作的选手逐个出卡, 本轮新增标 🆕(次数增加标 ↩️追加),
-    已推送过的不标; 无操作/拉取失败/已隐藏分别汇总。仅在有新增操作时被调用。"""
+    已推送过的不标; 无操作/拉取失败/已隐藏分别汇总。仅在有新增操作时被调用。
+    costs = 当日状态里的成本快照(st["cost"]), 供清仓式卖出回溯上一班成本。"""
     from urllib.parse import quote
     lines = [f"## 🚨 盯盘提醒 · {date_str} {hhmm}", ""]
     quiet, fails, hidden = [], [], []
@@ -301,6 +360,7 @@ def build_message(date_str: str, hhmm: str, data: dict, new_mark: dict, quotes: 
                 head += " 🆕"
             lines.append(head)
             cur = zh
+        cost_shown = set()
         for t in trades_today:
             is_new = id(t) in marks
             is_add = marks.get(id(t), False)
@@ -319,6 +379,14 @@ def build_message(date_str: str, hhmm: str, data: dict, new_mark: dict, quotes: 
                 seg += f"，现价 {q['price']:.2f}"
                 if price:
                     seg += f" 较成交 {(q['price'] - price) / price * 100:+.1f}%"
+            # 同一选手同一只票的"持仓成本"只标一次: 当天先卖后买/先买后卖的两行说的是
+            # 同一个仓位。"清仓(…这笔)"与那笔卖出价绑定, 不去重。
+            cost = cost_segment(t, o.get("positions"), ((costs or {}).get(zh) or {}).get(scode))
+            if cost.startswith("，持仓成本"):
+                if scode in cost_shown:
+                    cost = ""
+                cost_shown.add(scode)
+            seg += cost
             lines.append(seg)
         lines.append("")
     if quiet:
@@ -338,6 +406,7 @@ def run_cycle(args, st, date_str, state_file, changed_file) -> int:
     now = bj_now()
     hhmm = now.strftime("%H:%M")
     data = fetch_all(WATCHED_PLAYERS, date_str)
+    record_costs(st, data)   # 先记本班成本快照(零仓尾仓不覆盖), 再比对推送
 
     n_ok = sum(1 for zh, o in data.items()
                if not o.get("hidden") and o.get("ok", True) and not o.get("err"))
@@ -365,7 +434,7 @@ def run_cycle(args, st, date_str, state_file, changed_file) -> int:
 
     if new_pushes:
         codes = sorted({t.get("stock_code", "") for _, _, t, _ in new_pushes if t.get("stock_code")})
-        msg = build_message(date_str, hhmm, data, new_mark, fetch_quotes(codes))
+        msg = build_message(date_str, hhmm, data, new_mark, fetch_quotes(codes), st.get("cost"))
         if args.dry_run:
             print(msg)
         else:

@@ -258,6 +258,19 @@ class TestSnapshot(unittest.TestCase):
         today2 = json.loads((self.tmp / "today.json").read_text(encoding="utf-8"))
         self.assertEqual(today2["tradedPlayerIds"], ["900000002", "900293400"])
 
+    def test_today_tradedPlayerIds_跨日不并集(self):
+        """上一版 today.json 不是当日(昨收盘文件被 09:26 哨兵原样保留) → 从空集起算。
+        2026-12-03 巡检实证: 不判日期时集合跨日无限累积(3029 vs 榜单 1402 人),
+        排行页 248 个当日 0 笔的选手被标「今日有操作」。"""
+        stale = {"date": "2026-11-11", "updatedAt": "15:15", "tradedPlayerIds": ["900000001"],
+                 "emContract": {"ok": False, "checkedAt": "old"}}
+        (self.tmp / "today.json").write_text(json.dumps(stale), encoding="utf-8")
+        self._run(ps.SNAPSHOT_MIDDAY)
+        today = json.loads((self.tmp / "today.json").read_text(encoding="utf-8"))
+        self.assertEqual(today["tradedPlayerIds"], ["900000002", "900293400"],
+                         "昨日的已推集合不得带进今天")
+        self.assertEqual(today["emContract"], stale["emContract"], "emContract 仍原样保留(sticky)")
+
     def test_emContract_sticky_不被重置(self):
         (self.tmp / "today.json").write_text(json.dumps({
             "date": DATE, "updatedAt": "x", "tradedPlayerIds": [],

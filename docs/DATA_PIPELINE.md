@@ -72,7 +72,7 @@ cron-job.org 触发 GitHub Actions → 生成静态 JSON → 提交到 `main` �
 |---|---|
 | `players.json` | `{date, rankTime, players[]}`；选手含 `id/name/userId/watched/prevClose/today` |
 | `stocks.json` | `{date, snapshot: 1130|close, updatedAt, stats[]}`；`stats[] = {code,name,h,tp,ap}` |
-| `today.json` | `{date, updatedAt, tradedPlayerIds, emContract, tradeConsensus}` |
+| `today.json` | `{date, updatedAt, tradedPlayerIds, emContract, tradeConsensus}`；`tradedPlayerIds` = 当日有调仓的选手，11:30→15:15 **同日**并集，上一版不是当日则从空集起算（2026-12-03 修复：此前不校验日期，昨日集合每天被带进今天，累积到 3029 人、排行页 248 个当日 0 笔者被误标） |
 | `lianban_bid.json` | `{date, prev_day, top[], src}` |
 | `market_breadth.json` | `{date, row, src}` |
 
@@ -96,9 +96,10 @@ A 股判定：6 位数字代码；港股为 5 位。两个共识页只在展示�
 - 每 5 分钟拉关注选手 rtV2 明细，新操作即时推钉钉；09:30–09:35 开盘冲刺。
 - 去重键：`(选手, 股票, 方向) + 成交次数`；次数增加补推“追加”。
 - 状态放 Actions cache `watchdog-state-*`，日报读同一状态，已推操作不重复响铃。
-- 关注名单单一真源：`jiarenmens/src/config/watched.py`，当前 10 人（2026-12-02 加入 没有封不住的板 900329307）；前端 `FALLBACK_WATCHED` 仅旧缓存兜底。
+- 关注名单单一真源：`jiarenmens/src/config/watched.py`，当前 8 人（2026-12-02 加入 没有封不住的板 900329307；2026-12-03 移出 新生代柚子04 900351276 / 再也不硬抗了 900439290，userId 映射留作备查）；前端 `FALLBACK_WATCHED` 仅旧缓存兜底。
 - 已删除过期 `fetch_base_player()` / 首班 seed 基线：per-player JSON 已下线，旧逻辑每早 9×3 次 404 空耗。
 - 只在工作日 09:26–15:05 执行，午休 11:30–13:00 不开机；连续 3 班全员失败推降级告警。
+- 每笔调仓行尾带持仓成本（2026-12-03）：持仓接口 `cbj` 即东财 App 的成本价，连同现仓%与浮盈%，零额外请求（每班本就拉持仓）；同一选手同一只票只标一次（当天先卖后买的两行是同一个仓位）。**摊薄口径**：新开仓等于买入价，同一只票反复买卖过的会被已实现盈亏摊薄，可能离最近买入价很远（回答“选手现在浮盈多少”，不回答“这波多少钱进的”）。清仓后接口把 `cbj` 清零，所以卖出且已无仓位时用当日状态里**上一班的成本快照**算“这笔”，09:26 首班前已清仓只标“已清仓”；隐藏号无持仓数据不推成本。
 
 ### 5.3 掐班告警
 
@@ -129,7 +130,7 @@ A 股判定：6 位数字代码；港股为 5 位。两个共识页只在展示�
 | 手动补跑采集 | `gh workflow run crawl.yml -f force_class=rank|midday|close|market` |
 | 只看某班日志 | `gh run view <run-id> --log` |
 | 改 cron-job.org | 用本机 API key；创建 `PUT /jobs`，更新 `PATCH /jobs/{id}`，body 包一层 `"job"` |
-| 改关注名单 | 只改 `jiarenmens/src/config/watched.py`；**新增成员必须同时在 `src/spiders/api_detail.py` 的 `NEW_USER_IDS` 登记公开 userId**（CI 无采集库可回退：缺它 watchdog 恒报“拉取失败”零推送，选手掉出五榜时 rank 班 `force_insert_watched` 直接抛错），并同步前端冻结兜底 `FALLBACK_WATCHED` 与人数锚定测试（`test_watched_single_source` / `test_shared_imports`）。置顶标记 `watched=true` 只由 09:26 rank 班写入，推送后次日榜单首班生效 |
+| 改关注名单 | 只改 `jiarenmens/src/config/watched.py`；**新增成员必须同时在 `src/spiders/api_detail.py` 的 `NEW_USER_IDS` 登记公开 userId**（CI 无采集库可回退：缺它 watchdog 恒报“拉取失败”零推送，选手掉出五榜时 rank 班 `force_insert_watched` 直接抛错），并同步前端冻结兜底 `FALLBACK_WATCHED` 与人数锚定测试（`test_watched_single_source` / `test_shared_imports`）。置顶标记 `watched=true` 只由 09:26 rank 班写入，推送后次日榜单首班生效。**移出成员**：删行即可，同样同步 `FALLBACK_WATCHED` 与两处人数锚定测试；`NEW_USER_IDS` / `watchdog.HIDDEN_UIDS` 里的 userId 留作备查（先例：我嘚财富）；钉钉下一班即停推，网页置顶则要到次日榜单首班才消失 |
 | 数据契约体检 | 见 `docs/OPTIMIZATION_PROGRESS.md` 的命令速查与当前验证 |
 
 禁止：手工编造 `tradeCount` / `tradedPlayerIds` / A 股统计；把 `market` 班当 `midday/close` 数据；用 `git add -A` 带进 untracked 文件。

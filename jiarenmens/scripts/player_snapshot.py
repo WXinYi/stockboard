@@ -649,14 +649,20 @@ def build_stocks_doc(date, snapshot, updated_at, stats):
 
 
 def build_today_doc(date, updated_at, traded_ids, prev_today=None, trade_consensus=None):
-    """today.json：``tradedPlayerIds`` 11:30→15:15 并集 carry-forward；
+    """today.json：``tradedPlayerIds`` 11:30→15:15 **同日**并集 carry-forward；
     ``emContract`` **原样保留**（当日 sticky，不重置为 true，架构 §3.3）；
     ``tradeConsensus``（2026-11-16 新增）**用本班全量结果覆盖**，不做并集 —— 每班
     调仓接口都返回当日截至当前的完整明细，11:30 是 15:15 的子集，并集会重复计数。"""
     prev = prev_today or {}
     em = prev.get("emContract") or {"ok": False, "checkedAt": ""}
+    # 并集只认同一交易日的上一版。09:26 哨兵只写 emContract、其余字段原样保留,
+    # 所以午盘班读到的 prev 是昨天的文件 —— 必须从空集起算。2026-12-03 巡检实证:
+    # 不判日期会让集合跨日无限累积(3029 vs 榜单 1402 人), 排行页把 248 个当日
+    # 0 笔的选手标成「今日有操作」。同日并集保留: 收盘班个别人抓取失败时,
+    # 午盘抓到的仍在集合里。
+    prev_ids = list(prev.get("tradedPlayerIds", [])) if prev.get("date") == date else []
     return {"date": date, "updatedAt": updated_at,
-            "tradedPlayerIds": sorted(set(list(prev.get("tradedPlayerIds", [])) + list(traded_ids))),
+            "tradedPlayerIds": sorted(set(prev_ids + list(traded_ids))),
             "emContract": em,
             "tradeConsensus": trade_consensus if trade_consensus is not None
                               else {"totalTrades": 0, "totalBuyers": 0,

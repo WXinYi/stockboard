@@ -31,7 +31,7 @@
 |---|---|
 | `players.json` | `{date, rankTime, players[]}`；选手含 `id/name/userId/watched/prevClose/today`。`prevClose` 5 字段，缺失写 `null`。 |
 | `stocks.json` | `{date, snapshot: 1130|close, updatedAt, stats[]}`；`stats[]={code,name,h,tp,ap}`，数据保留全市场，前端展示时过滤 A 股。 |
-| `today.json` | `{date, updatedAt, tradedPlayerIds, emContract, tradeConsensus}`。`tradeConsensus` 含全市场 `totalTrades/totalBuyers` 与 A 股口径 `aTotalTrades/aTotalBuyers`（11-18 自然班起写入；旧快照缺字段时前端回退全市场口径）。 |
+| `today.json` | `{date, updatedAt, tradedPlayerIds, emContract, tradeConsensus}`。`tradeConsensus` 含全市场 `totalTrades/totalBuyers` 与 A 股口径 `aTotalTrades/aTotalBuyers`（11-18 自然班起写入；旧快照缺字段时前端回退全市场口径）。`tradedPlayerIds` = 当日有调仓的选手，11:30→15:15 **同日**并集；上一版不是当日则从空集起算（2026-12-03 修复跨日累积）。 |
 | 市场 2 切片 | `lianban_bid.json` / `market_breadth.json`，均为平铺 JSON（`broken_pool.json` 11-20、`hot_rank.json` 11-25 先后下线删除）。 |
 
 A 股判定：6 位数字代码；港股为 5 位。两个共识页只在展示层滤港股，数据文件仍保留全量，便于回退。
@@ -67,9 +67,10 @@ A 股判定：6 位数字代码；港股为 5 位。两个共识页只在展示�
 
 ### watchdog
 
-- watchlist 单一真源：`jiarenmens/src/config/watched.py`，当前 10 人（2026-12-02 加入 没有封不住的板）；前端 `FALLBACK_WATCHED` 仅为旧缓存兜底。
+- watchlist 单一真源：`jiarenmens/src/config/watched.py`，当前 8 人（2026-12-02 加入 没有封不住的板，2026-12-03 移出 新生代柚子04 / 再也不硬抗了）；前端 `FALLBACK_WATCHED` 仅为旧缓存兜底。
 - 平台明细只有日粒度，“即时”= 当日该笔首次出现或成交次数增加的时刻。
 - 去重键为 `(选手, 股票, 方向) + 成交次数`；次数增加补推“追加”。
+- 每笔调仓行尾带持仓成本（2026-12-03）：`cbj` = 东财 App 成本价（摊薄口径）+ 现仓% + 浮盈%；同一选手同一只票只标一次（当天先卖后买的两行是同一个仓位）；清仓式卖出回溯当日状态里上一班的成本快照算“这笔”，首班前已清仓只标“已清仓”，隐藏号不推成本。零额外请求。
 - 状态放 Actions cache `watchdog-state-*`；日报读同一状态，跳过已即时推送的操作。
 - 已删除过期 `fetch_base_player()` / 首班 seed 基线：per-player JSON 已下线，旧逻辑每早 9×3 次 404 空耗且无可推基线。
 - 首班基线移除后，若 crawl 已部署当日操作但 watchdog 尚未推过，watchdog 会正常补推；日报仍按 watchdog state 去重，不会重复响铃。
@@ -87,12 +88,13 @@ A 股判定：6 位数字代码；港股为 5 位。两个共识页只在展示�
 |---|---|
 | 前端单测 | `269 passed`（11-19 基线；282 − 删除的六情绪对拍 13 例；11-24 复核） |
 | 前端构建 | `vite build` 成功，7 precache entries（bundle 344KB / gzip 121KB） |
-| 后端单测 | `312 tests OK (skipped=3)`（11-26 复核；构成：287 + fmt_time 时区 4 + 人气榜下线锁 11 + runner 时区 10；在 Asia/Shanghai、UTC、America/New_York 三种宿主机时区下结果一致） |
+| 后端单测 | `324 tests OK (skipped=3)`（12-03 复核；构成：287 + fmt_time 时区 4 + 人气榜下线锁 11 + runner 时区 10 + tradedPlayerIds 跨日 1 + 盯盘持仓成本 11；在 Asia/Shanghai、UTC、America/New_York 三种宿主机时区下结果一致） |
 | 语法/YAML | `py_compile`、workflow YAML、`git diff --check` 全绿；pyflakes 31 → 1（仅剩 `watchdog.py` 的 `urllib.request`，测试经它打桩，有意保留） |
 | CI | 代码门禁 success，部署 success；门禁单测输出经 `sed` 改写行首 `::`，不再出现假红注解（11-24） |
 | 生产数据（11-19 close） | `players/stocks/today` 全部当日 close 快照，`traded=1257`，`emContract.ok=true` |
 | 涨停池断供修复 | 11-19 EOD 班新步骤首跑成功：`limit_pool MAX=11-19` 当日落库；炸板池自愈 11-16/17/18 三天缺口 |
 | 生产日巡检（11-24，对象 11-23） | 92 run 全绿、班次与基线逐类一致；竞价/午盘/尾盘三次钉钉送达；热层日快照 15:20 落盘，`limit_pool` 当日 146 条、池日连续；线上 7 切片均为当日 |
+| 生产日巡检（12-03，对象当日） | 73 run 全绿（watchdog 50 / 采集 21 / 竞价 1 / 掐班告警 1）、注解 0、被吞失败步骤 0；关键班日志与热层日快照五表均当日（`limit_pool` 88 条，与宽度表 zt=88 一致）；线上 6 切片当日；10 人名单首个全天 watchdog 49/50 班 `10/10 可用`。唯一发现 = `tradedPlayerIds` 跨日累积（见下表），班次全绿掩盖了它 |
 
 ## S5/G4 验收记录（2026-11-19 文书收口）
 
@@ -129,6 +131,9 @@ A 股判定：6 位数字代码；港股为 5 位。两个共识页只在展示�
 | ~~盘中班冗余上传热层~~ | **已收紧**（11-24 闲时巡检） | crawl.yml 上传步骤限收盘专班（`class == close`）：盘中班唯一写入 breadth-rt 每班自实时整行重写（自愈），不值得 3×3.2MB 删旧传新。省 ~9s/班 × 21 班 + ~450MB/天流量 + 63 次/天资产删传操作；竞价班（不可重采数据）与收盘班上传语义不变 |
 | ~~watchdog 空转班收窄~~ | **已完成**（11-26 拍板） | cron-job.org 按"分钟表全小时共享"约束拆 5 个 job：8465227→hours[10,14]、新建 8948179(11:01-26)/8948180(13 点)/8948181(15:01)；0926/0930冲刺/0936 三个不动。67→50 班/日，省 17 班空转（~5-7 min runner/天），nextExecution 回读验证无缝衔接 |
 | ~~`data_reconcile.py`~~ | **已下线**（11-26 拍板） | 9-14 对账巡检工具使命已完成；审计目标已陆续下线、自 11-20 起无法加载且 6 天无人察觉。无代码/测试/workflow 引用；历史在 git |
+| ~~`tradedPlayerIds` 跨日累积~~ | **已修复**（12-03 巡检） | `player_snapshot.build_today_doc` 并集时不校验上一版日期，而 09:26 哨兵只写 `emContract`、其余字段原样保留 → 昨日集合每天被带进今天，自 11-17 重构起累积到 3029（榜单仅 1402 人）。影响面 = 排行页「今日操作」筛选/小圆点与选手页「今日有操作」标签：12-03 显示 761 人、真实 513 人，248 个当日 0 笔的选手被误标（12-02 为 804/505/299）；不涉及钉钉/选股/采集。修复 = 并集只认 `prev.date == date`，同日并集保留（收盘个别人抓取失败时兜底）；回归测试 `test_today_tradedPlayerIds_跨日不并集` 修复前红、修复后绿。推送后次日 11:30 午盘班起线上干净（上午仍是前一日收盘的旧集合，属盘前既有语义） |
+| 盯盘推送带持仓成本 | **已完成**（12-03 用户需求） | 持仓接口 `cbj`（东财 App 成本价，摊薄口径）+ 现仓% + 浮盈% 跟在每笔调仓行尾，零额外请求；同一选手同一只票只标一次；清仓后接口把 cbj 清零，故当日状态 `cost` 存上一班成本快照供卖出算“这笔”，首班前已清仓只标“已清仓”，隐藏号不推成本。11 例回归测试（含旧缓存状态无 `cost` 键不炸）；用 12-03 最后一条推送（15:01 班）重建新旧格式人工核对过 |
+| 关注名单 12-03 调整 | **已完成**（12-03 用户指定） | 移出 新生代柚子04（900351276）/ 再也不硬抗了（900439290），10 → 8 人；userId 映射按先例留作备查，前端 `FALLBACK_WATCHED` 与人数锚定测试同步；`test_watchdog` 两个“隐藏号样例”用例改为从在册名单动态取人（固定样例已两次随名单移出失效），名单再变不用改它们 |
 | ~~人气榜链路~~ | **已下线**（11-25 用户拍板） | 前端与线上 bundle 引用为 0。删除 crawl.yml「人气榜快照」步骤、竞价主流程里的 am 快照、`HotRankStore`、`export_market.export_hot_rank`、`hot_rank.db` 与 `hot_rank.json`；市场切片 3 → 2，提交白名单同步。每班省 2–4s、每天少 22 次东财请求；历史数据留在 git 历史里。`test_hot_rank_retired.py` 10 例下线锁防复发，两个提交步骤在临时仓库 + 远端里模拟 15 场景全过 |
 | runner 时区加固 | **已完成**（11-25） | `release_db`（8 处 `date.today()`：日/周快照命名、超龄清理、库龄闸门、marker）、`auction_spider._validate_date`、竞价班陈旧池守卫、`visibility.update` 的「今天」统一改显式北京日期（runner 是 UTC，现行班次恰在北京 09:25 后所以此前未咬人）；`test_runner_timezone.py` 10 例冻结时钟回归，把口径换回 UTC 后 8 例失败，证明测试有判别力 |
 | pyflakes 清理 | **已完成**（11-25） | 31 → 1：删未用导入 15 处、无占位符 f-string 8 处、死赋值 6 处（逐个确认不含业务逻辑：`mainlines` 为 09-06 删 V5 漏斗的遗留、`last`/`t0` 只写不读等） |
