@@ -1,252 +1,82 @@
 {
- "date": "2026-12-04",
+ "date": "2026-12-07",
  "generated_at": "09:25",
  "env": {
   "pass": true,
   "reasons": [
-   "环境正常"
+   "情绪值22 超区间[25,75](参考: 过低冰点/过高释放亏钱效应)",
+   "红盘占比 13% < 40% (参考)"
   ],
   "data": {
-   "strong": 41,
-   "lbgd": 3,
+   "strong": 22,
+   "lbgd": 4,
    "capacity_ratio": null,
-   "red_ratio": 0.6261378413524057,
+   "red_ratio": 0.12677702044790654,
    "bid_count": [
-    175,
-    191,
+    162,
+    161,
     50,
-    49,
-    1
+    5,
+    5
    ],
-   "bid_total": "183亿",
-   "bid_total_prev": "169亿"
+   "bid_total": "81亿",
+   "bid_total_prev": "183亿"
   }
  },
  "boards": [
   {
-   "code": "801001",
-   "name": "芯片",
-   "burst": 20.8,
-   "amount": 2814109396.0,
-   "main_net": 306251789.0,
-   "src": "爆量L1",
-   "strength": 0.0
-  },
-  {
-   "code": "801584",
-   "name": "数字经济",
-   "burst": 19.4,
-   "amount": 672386215.0,
-   "main_net": 41248882.0,
-   "src": "爆量+强度",
-   "strength": 3987.0
-  },
-  {
-   "code": "801081",
-   "name": "证券",
-   "burst": 15.0,
-   "amount": 167350717.0,
-   "main_net": 24794312.0,
-   "src": "爆量L1",
-   "strength": 0.0
-  },
-  {
-   "code": "801178",
-   "name": "储能",
-   "burst": 13.0,
-   "amount": 145867251.0,
-   "main_net": 23853901.0,
-   "src": "爆量L1",
-   "strength": 0.0
-  },
-  {
-   "code": "801062",
-   "name": "军工",
-   "burst": 12.3,
-   "amount": 574800400.0,
-   "main_net": 5446066.0,
-   "src": "爆量L1",
-   "strength": 0.0
-  },
-  {
-   "code": "801128",
-   "name": "国产软件",
-   "burst": 12.3,
-   "amount": 463628789.0,
-   "main_net": -2427436.0,
-   "src": "爆量L1",
-   "strength": 0.0
-  },
-  {
-   "code": "801346",
-   "name": "智能电网",
-   "burst": 12.0,
-   "amount": 128422741.0,
-   "main_net": 14983096.0,
-   "src": "爆量L1",
-   "strength": 0.0
-  },
-  {
-   "code": "801073",
-   "name": "网络安全",
-   "burst": 11.6,
-   "amount": 410056591.0,
-   "main_net": -54866550.0,
-   "src": "爆量L1",
-   "strength": 0.0
-  },
-  {
-   "code": "801351",
-   "name": "科创板",
-   "burst": 11.1,
-   "amount": 685028024.0,
-   "main_net": 39593696.0,
-   "src": "爆量L1",
-   "strength": 0.0
-  },
-  {
-   "code": "801270",
-   "name": "基础建设",
-   "burst": 11.0,
-   "amount": 130704901.0,
-   "main_net": 14761384.0,
-   "src": "爆量L1",
-   "strength": 0.0
-  },
-  {
-   "code": "803023",
-   "name": "AI应用",
+   "code": "801048",
+   "name": "黄金",
    "burst": 0.0,
-   "amount": 4250658460.0,
-   "main_net": 61788166.0,
+   "amount": 542466486.0,
+   "main_net": 19645180.0,
    "src": "强度",
-   "strength": 2396.0
-  },
-  {
-   "code": "801313",
-   "name": "金融概念",
-   "burst": 0.0,
-   "amount": 2386487779.0,
-   "main_net": 21870973.0,
-   "src": "强度",
-   "strength": 528.0
-  },
-  {
-   "code": "801250",
-   "name": "并购重组",
-   "burst": 0.0,
-   "amount": 3226998626.0,
-   "main_net": 20434922.0,
-   "src": "强度",
-   "strength": 525.0
-  },
-  {
-   "code": "801273",
-   "name": "股权转让",
-   "burst": 0.0,
-   "amount": 3368993630.0,
-   "main_net": 7371315.0,
-   "src": "强度",
-   "strength": 524.0
-  },
-  {
-   "code": "801075",
-   "name": "自主可控",
-   "burst": 0.0,
-   "amount": 788671740.0,
-   "main_net": 14739671.0,
-   "src": "强度",
-   "strength": 107.0
-  },
-  {
-   "code": "801210",
-   "name": "操作系统",
-   "burst": 0.0,
-   "amount": 596704300.0,
-   "main_net": 22123372.0,
-   "src": "强度",
-   "strength": 98.0
-  },
-  {
-   "code": "801622",
-   "name": "跨境支付",
-   "burst": 0.0,
-   "amount": 1117773053.0,
-   "main_net": 24682050.0,
-   "src": "强度",
-   "strength": 89.0
-  },
-  {
-   "code": "801705",
-   "name": "超导概念",
-   "burst": 0.0,
-   "amount": 137018813.0,
-   "main_net": 2091780.0,
-   "src": "强度",
-   "strength": 87.0
-  },
-  {
-   "code": "801433",
-   "name": "光学镜头",
-   "burst": 0.0,
-   "amount": 91755052.0,
-   "main_net": 10419087.0,
-   "src": "强度",
-   "strength": 82.0
-  },
-  {
-   "code": "801788",
-   "name": "仪器仪表",
-   "burst": 0.0,
-   "amount": 155418715.0,
-   "main_net": 1117713.0,
-   "src": "强度",
-   "strength": 76.0
+   "strength": 64.0
   }
  ],
  "strike": [
   {
-   "code": "000158",
-   "name": "常山北明",
-   "height": 6,
-   "status": "观察(只看最强)",
-   "reason": "龙头谱系[空间锚(最高连板)] 6连板 | AI应用主线空间龙, 封单 6.68亿；逆市连板(火种观察) 6板",
-   "tag": null,
-   "bid_pct": null
-  },
-  {
-   "code": "000525",
-   "name": "红太阳",
-   "height": 3,
-   "status": "观察(只看最强)",
-   "reason": "龙头谱系[总龙头] 主线[化工] 22只涨停, 封单 0.80亿；逆市连板(火种观察) 3板",
-   "tag": null,
-   "bid_pct": null
-  },
-  {
-   "code": "600722",
-   "name": "金牛化工",
-   "height": 1,
-   "status": "观察(容量)",
-   "reason": "龙头谱系[中军(化工)] 成交 16.1亿 容量核心",
-   "tag": null,
-   "bid_pct": null
-  },
-  {
-   "code": "002388",
-   "name": "新亚制程",
-   "height": 2,
-   "status": "观察",
-   "reason": "龙头谱系[补涨/卡位(化工)] 龙头被关时的板块内补涨位",
-   "tag": null,
-   "bid_pct": null
-  },
-  {
    "code": "603232",
    "name": "格尔软件",
-   "height": 2,
+   "height": 3,
    "status": "观察(只看最强)",
-   "reason": "龙头谱系[板块龙头(量子科技)] 主线[量子科技] 14只涨停, 封单 0.72亿",
+   "reason": "龙头谱系[空间锚(最高连板)] 3连板 | AI应用主线空间龙, 封单 4.09亿；逆市连板(火种观察) 3板",
+   "tag": null,
+   "bid_pct": null
+  },
+  {
+   "code": "600198",
+   "name": "大唐电信",
+   "height": 3,
+   "status": "观察(只看最强)",
+   "reason": "龙头谱系[总龙头] 主线[量子科技] 11只涨停, 封单 0.58亿；逆市连板(火种观察) 3板",
+   "tag": null,
+   "bid_pct": null
+  },
+  {
+   "code": "000066",
+   "name": "中国长城",
+   "height": 1,
+   "status": "观察(容量)",
+   "reason": "龙头谱系[中军(量子科技)] 成交 33.6亿 容量核心",
+   "tag": null,
+   "bid_pct": null
+  },
+  {
+   "code": "000555",
+   "name": "神州信息",
+   "height": 2,
+   "status": "观察",
+   "reason": "龙头谱系[补涨/卡位(量子科技)] 龙头被关时的板块内补涨位；逆市连板(火种观察) 2板",
+   "tag": null,
+   "bid_pct": null
+  },
+  {
+   "code": "000536",
+   "name": "华映科技",
+   "height": 3,
+   "status": "观察(只看最强)",
+   "reason": "龙头谱系[板块龙头(华为概念)] 主线[华为概念] 6只涨停, 封单 0.53亿；逆市连板(火种观察) 3板",
    "tag": null,
    "bid_pct": null
   }
@@ -254,49 +84,49 @@
  "strike_watch": true,
  "bidrank": [
   {
-   "code": "002767",
-   "name": "先锋电子",
+   "code": "000555",
+   "name": "神州信息",
    "height": 2,
-   "bid_pct": 0.0,
-   "turnover": 4.19
+   "bid_pct": 9.92,
+   "turnover": 2.66
   },
   {
-   "code": "603206",
-   "name": "嘉环科技",
+   "code": "001255",
+   "name": "博菲电气",
    "height": 2,
-   "bid_pct": 0.22,
-   "turnover": 2.05
+   "bid_pct": 5.17,
+   "turnover": 2.15
   },
   {
-   "code": "002642",
-   "name": "荣联科技",
-   "height": 2,
-   "bid_pct": 1.59,
-   "turnover": 1.69
-  },
-  {
-   "code": "000158",
-   "name": "常山北明",
-   "height": 5,
-   "bid_pct": 4.29,
-   "turnover": 1.5
-  },
-  {
-   "code": "000525",
-   "name": "红太阳",
+   "code": "000536",
+   "name": "华映科技",
    "height": 3,
-   "bid_pct": 1.75,
-   "turnover": 1.35
+   "bid_pct": 10.08,
+   "turnover": 1.91
+  },
+  {
+   "code": "002268",
+   "name": "电科网安",
+   "height": 2,
+   "bid_pct": 6.56,
+   "turnover": 1.61
+  },
+  {
+   "code": "002226",
+   "name": "江南化工",
+   "height": 2,
+   "bid_pct": -6.84,
+   "turnover": 1.26
   }
  ],
  "regime": {
-  "regime": "主线",
-  "relay": 0.16470588235294117,
-  "max_board": 5,
+  "regime": "电风扇",
+  "relay": 0.11363636363636363,
+  "max_board": 3,
   "top1_days": 3,
   "detail": [
-   "昨日再板率16%",
-   "最高5板",
+   "昨日再板率11%",
+   "最高3板",
    "TOP1连续3日"
   ]
  },
@@ -305,56 +135,55 @@
   "confidence": 7,
   "gate": "closed",
   "mainlines": [
-   "化工",
    "量子科技",
-   "AI应用",
+   "华为概念",
    "数字经济",
-   "基础建设",
-   "农业"
+   "AI应用",
+   "算力"
   ],
   "leaders": [
    {
-    "code": "000158",
-    "name": "常山北明",
-    "pid": 6,
+    "code": "603232",
+    "name": "格尔软件",
+    "pid": 3,
     "role": "空间锚(最高连板)"
    },
    {
-    "code": "000525",
-    "name": "红太阳",
+    "code": "600198",
+    "name": "大唐电信",
     "pid": 3,
     "role": "总龙头"
    },
    {
-    "code": "600722",
-    "name": "金牛化工",
-    "pid": 1,
-    "role": "中军(化工)"
-   },
-   {
-    "code": "002388",
-    "name": "新亚制程",
-    "pid": 2,
-    "role": "补涨/卡位(化工)"
-   },
-   {
-    "code": "603232",
-    "name": "格尔软件",
-    "pid": 2,
-    "role": "板块龙头(量子科技)"
-   },
-   {
-    "code": "688027",
-    "name": "国盾量子",
+    "code": "000066",
+    "name": "中国长城",
     "pid": 1,
     "role": "中军(量子科技)"
+   },
+   {
+    "code": "000555",
+    "name": "神州信息",
+    "pid": 2,
+    "role": "补涨/卡位(量子科技)"
+   },
+   {
+    "code": "000536",
+    "name": "华映科技",
+    "pid": 3,
+    "role": "板块龙头(华为概念)"
+   },
+   {
+    "code": "600839",
+    "name": "四川长虹",
+    "pid": 1,
+    "role": "中军(华为概念)"
    }
   ]
  },
  "empty_reason": "",
  "stats": {
-  "pool": 489,
-  "boards": 20,
+  "pool": 207,
+  "boards": 1,
   "genes": 0
  },
  "candidates": [],
