@@ -1,82 +1,252 @@
 {
- "date": "2026-12-11",
+ "date": "2026-12-14",
  "generated_at": "09:25",
  "env": {
   "pass": true,
   "reasons": [
-   "情绪值18 超区间[25,75](参考: 过低冰点/过高释放亏钱效应)",
-   "红盘占比 4% < 40% (参考)"
+   "环境正常"
   ],
   "data": {
-   "strong": 18,
-   "lbgd": 5,
+   "strong": 53,
+   "lbgd": 6,
    "capacity_ratio": null,
-   "red_ratio": 0.0432780847145488,
+   "red_ratio": 0.7977873386601106,
    "bid_count": [
-    104,
-    211,
+    178,
+    150,
     50,
-    44,
-    1
+    28,
+    4
    ],
-   "bid_total": "196亿",
-   "bid_total_prev": "125亿"
+   "bid_total": "152亿",
+   "bid_total_prev": "196亿"
   }
  },
  "boards": [
   {
-   "code": "801330",
-   "name": "旅游",
-   "burst": 7.8,
-   "amount": 328176943.0,
-   "main_net": -9463147.0,
+   "code": "801159",
+   "name": "机器人概念",
+   "burst": 22.4,
+   "amount": 889768636.0,
+   "main_net": 99789024.0,
+   "src": "爆量+强度",
+   "strength": 985.0
+  },
+  {
+   "code": "801346",
+   "name": "智能电网",
+   "burst": 9.0,
+   "amount": 157406794.0,
+   "main_net": 26755653.0,
+   "src": "爆量L1",
+   "strength": 0.0
+  },
+  {
+   "code": "801120",
+   "name": "电力",
+   "burst": 8.0,
+   "amount": 89325751.0,
+   "main_net": 4487984.0,
+   "src": "爆量+强度",
+   "strength": 527.0
+  },
+  {
+   "code": "801328",
+   "name": "消费电子",
+   "burst": 6.8,
+   "amount": 160938541.0,
+   "main_net": 23902061.0,
+   "src": "爆量L1",
+   "strength": 0.0
+  },
+  {
+   "code": "801199",
+   "name": "汽车零部件",
+   "burst": 5.8,
+   "amount": 448880070.0,
+   "main_net": 45756085.0,
+   "src": "爆量L1",
+   "strength": 0.0
+  },
+  {
+   "code": "801045",
+   "name": "医药",
+   "burst": 5.5,
+   "amount": 98033100.0,
+   "main_net": 3856872.0,
+   "src": "爆量+强度",
+   "strength": 737.0
+  },
+  {
+   "code": "801005",
+   "name": "新能源汽车",
+   "burst": 5.3,
+   "amount": 186000739.0,
+   "main_net": 4280948.0,
+   "src": "爆量L1",
+   "strength": 0.0
+  },
+  {
+   "code": "801039",
+   "name": "机场航空",
+   "burst": 5.0,
+   "amount": 73815530.0,
+   "main_net": 17716747.0,
+   "src": "爆量+强度",
+   "strength": 100.0
+  },
+  {
+   "code": "801519",
+   "name": "汽车类",
+   "burst": 5.0,
+   "amount": 170557148.0,
+   "main_net": 2415874.0,
+   "src": "爆量L1",
+   "strength": 0.0
+  },
+  {
+   "code": "801070",
+   "name": "光伏",
+   "burst": 4.5,
+   "amount": 78439837.0,
+   "main_net": 11317750.0,
    "src": "爆量L1",
    "strength": 0.0
   },
   {
    "code": "801085",
    "name": "人工智能",
-   "burst": 5.0,
-   "amount": 34511253.0,
-   "main_net": 1169375.0,
-   "src": "爆量L1",
-   "strength": 0.0
-  },
-  {
-   "code": "801053",
-   "name": "零售",
-   "burst": 4.5,
-   "amount": 71419456.0,
-   "main_net": 6208260.0,
-   "src": "爆量L1",
-   "strength": 0.0
-  },
-  {
-   "code": "801027",
-   "name": "银行",
    "burst": 0.0,
-   "amount": 419521090.0,
-   "main_net": 88642863.0,
+   "amount": 6918763898.0,
+   "main_net": 123603445.0,
    "src": "强度",
-   "strength": 15.0
+   "strength": 2746.0
+  },
+  {
+   "code": "801807",
+   "name": "算力",
+   "burst": 0.0,
+   "amount": 5601940349.0,
+   "main_net": 138207042.0,
+   "src": "强度",
+   "strength": 1934.0
+  },
+  {
+   "code": "801874",
+   "name": "电源",
+   "burst": 0.0,
+   "amount": 376997966.0,
+   "main_net": 20781807.0,
+   "src": "强度",
+   "strength": 640.0
+  },
+  {
+   "code": "801611",
+   "name": "虚拟人",
+   "burst": 0.0,
+   "amount": 358781193.0,
+   "main_net": 37115258.0,
+   "src": "强度",
+   "strength": 614.0
+  },
+  {
+   "code": "803023",
+   "name": "AI应用",
+   "burst": 0.0,
+   "amount": 3476148012.0,
+   "main_net": 52059112.0,
+   "src": "强度",
+   "strength": 608.0
+  },
+  {
+   "code": "801584",
+   "name": "数字经济",
+   "burst": 0.0,
+   "amount": 5491536125.0,
+   "main_net": 172225971.0,
+   "src": "强度",
+   "strength": 598.0
+  },
+  {
+   "code": "801069",
+   "name": "家电",
+   "burst": 0.0,
+   "amount": 664004573.0,
+   "main_net": 24263768.0,
+   "src": "强度",
+   "strength": 562.0
+  },
+  {
+   "code": "801273",
+   "name": "股权转让",
+   "burst": 0.0,
+   "amount": 3441465038.0,
+   "main_net": 47118246.0,
+   "src": "强度",
+   "strength": 558.0
+  },
+  {
+   "code": "801313",
+   "name": "金融概念",
+   "burst": 0.0,
+   "amount": 2144591880.0,
+   "main_net": 102077117.0,
+   "src": "强度",
+   "strength": 548.0
+  },
+  {
+   "code": "801218",
+   "name": "华为概念",
+   "burst": 0.0,
+   "amount": 5488733644.0,
+   "main_net": 7752304.0,
+   "src": "强度",
+   "strength": 519.0
   }
  ],
  "strike": [
   {
-   "code": "603370",
-   "name": "华新精科",
+   "code": "002696",
+   "name": "百洋股份",
    "height": 2,
-   "status": "可做(低吸)",
-   "reason": "龙头谱系[板块龙头(机器人概念)] 主线[机器人概念] 6只涨停, 封单 1.82亿",
+   "status": "可做(矩阵谨慎)",
+   "reason": "龙头谱系[总龙头] 主线[农业] 7只涨停, 封单 0.92亿",
    "tag": null,
    "bid_pct": null
   },
   {
-   "code": "000721",
-   "name": "西安饮食",
-   "height": 4,
+   "code": "002162",
+   "name": "悦心健康",
+   "height": 2,
    "status": "可做(矩阵谨慎)",
-   "reason": "龙头谱系[空间锚(最高连板)] 4连板 | 旅游主线空间龙, 封单 1.67亿",
+   "reason": "1进2: 昨日首板, 今竞价 +5.0%",
+   "tag": null,
+   "bid_pct": null
+  },
+  {
+   "code": "003039",
+   "name": "顺控发展",
+   "height": 2,
+   "status": "可做(矩阵谨慎)",
+   "reason": "1进2: 昨日首板, 今竞价 +2.6%",
+   "tag": null,
+   "bid_pct": null
+  },
+  {
+   "code": "600127",
+   "name": "金健米业",
+   "height": 2,
+   "status": "可做(矩阵谨慎)",
+   "reason": "1进2: 昨日首板, 今竞价 +1.8%；首板试错: 主线首板, 今竞价 +1.8%",
+   "tag": null,
+   "bid_pct": null
+  },
+  {
+   "code": "605011",
+   "name": "杭州热电",
+   "height": 2,
+   "status": "可做(矩阵谨慎)",
+   "reason": "1进2: 昨日首板, 今竞价 +3.6%",
    "tag": null,
    "bid_pct": null
   }
@@ -84,89 +254,107 @@
  "strike_watch": false,
  "bidrank": [
   {
-   "code": "603370",
-   "name": "华新精科",
-   "height": 2,
-   "bid_pct": 10.01,
-   "turnover": 2.947300512572425
+   "code": "000721",
+   "name": "西安饮食",
+   "height": 5,
+   "bid_pct": 9.96,
+   "turnover": 4.62
   },
   {
-   "code": "002786",
-   "name": "银宝山新",
-   "height": 3,
-   "bid_pct": 9.82,
-   "turnover": 2.72
+   "code": "000030",
+   "name": "富奥股份",
+   "height": 2,
+   "bid_pct": 1.72,
+   "turnover": 2.51
   },
   {
    "code": "000888",
    "name": "峨眉山Ａ",
-   "height": 2,
-   "bid_pct": 9.99,
+   "height": 3,
+   "bid_pct": 2.5,
    "turnover": 2.1
   },
   {
-   "code": "600749",
-   "name": "西藏旅游",
+   "code": "000978",
+   "name": "桂林旅游",
    "height": 2,
-   "bid_pct": 9.22,
-   "turnover": 1.37
+   "bid_pct": -2.01,
+   "turnover": 1.88
   },
   {
-   "code": "603316",
-   "name": "诚邦股份",
+   "code": "603370",
+   "name": "华新精科",
    "height": 3,
-   "bid_pct": -5.3,
-   "turnover": 1.362910792184803
+   "bid_pct": 7.41,
+   "turnover": 1.59
   }
  ],
  "regime": {
-  "regime": "过渡",
-  "relay": 0.24528301886792453,
-  "max_board": 4,
+  "regime": "主线",
+  "relay": 0.2542372881355932,
+  "max_board": 5,
   "top1_days": 1,
   "detail": [
    "昨日再板率25%",
-   "最高4板",
+   "最高5板",
    "TOP1连续1日"
   ]
  },
  "cycle": {
-  "stage": "分歧",
+  "stage": "启动",
   "confidence": 7,
-  "gate": "half",
+  "gate": "off",
   "mainlines": [
-   "旅游",
+   "农业",
    "机器人概念",
-   "量子科技",
-   "地产链",
-   "虚拟人",
-   "数字经济"
+   "DeepSeek",
+   "零售",
+   "食品饮料",
+   "旅游"
   ],
   "leaders": [
    {
     "code": "000721",
     "name": "西安饮食",
-    "pid": 4,
+    "pid": 5,
     "role": "空间锚(最高连板)"
+   },
+   {
+    "code": "002696",
+    "name": "百洋股份",
+    "pid": 2,
+    "role": "总龙头"
+   },
+   {
+    "code": "600467",
+    "name": "好当家",
+    "pid": 1,
+    "role": "中军(农业)"
    },
    {
     "code": "603370",
     "name": "华新精科",
-    "pid": 2,
+    "pid": 3,
     "role": "板块龙头(机器人概念)"
    },
    {
-    "code": "002148",
-    "name": "北纬科技",
+    "code": "603112",
+    "name": "华翔股份",
     "pid": 1,
     "role": "中军(机器人概念)"
+   },
+   {
+    "code": "000030",
+    "name": "富奥股份",
+    "pid": 2,
+    "role": "补涨/卡位(机器人概念)"
    }
   ]
  },
  "empty_reason": "",
  "stats": {
-  "pool": 261,
-  "boards": 4,
+  "pool": 621,
+  "boards": 20,
   "genes": 0
  },
  "candidates": [],
