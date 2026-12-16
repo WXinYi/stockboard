@@ -1,154 +1,127 @@
 {
- "date": "2026-12-15",
+ "date": "2026-12-16",
  "generated_at": "09:25",
  "env": {
   "pass": true,
   "reasons": [
-   "情绪值24 超区间[25,75](参考: 过低冰点/过高释放亏钱效应)",
-   "红盘占比 19% < 40% (参考)"
+   "情绪值17 超区间[25,75](参考: 过低冰点/过高释放亏钱效应)",
+   "红盘占比 12% < 40% (参考)"
   ],
   "data": {
-   "strong": 24,
-   "lbgd": 4,
+   "strong": 17,
+   "lbgd": 3,
    "capacity_ratio": null,
-   "red_ratio": 0.19338265515824085,
+   "red_ratio": 0.12005537974683544,
    "bid_count": [
-    100,
-    87,
+    85,
+    107,
     50,
-    4,
-    3
+    1,
+    15
    ],
-   "bid_total": "114亿",
-   "bid_total_prev": "152亿"
+   "bid_total": "111亿",
+   "bid_total_prev": "114亿"
   }
  },
  "boards": [
   {
-   "code": "801120",
-   "name": "电力",
-   "burst": 8.0,
-   "amount": 197764303.0,
-   "main_net": 8326954.0,
+   "code": "801159",
+   "name": "机器人概念",
+   "burst": 10.0,
+   "amount": 485632330.0,
+   "main_net": 5007245.0,
+   "src": "爆量L2",
+   "strength": 0.0
+  },
+  {
+   "code": "801001",
+   "name": "芯片",
+   "burst": 9.0,
+   "amount": 500409758.0,
+   "main_net": 115798.0,
    "src": "爆量L1",
    "strength": 0.0
   },
   {
-   "code": "801346",
-   "name": "智能电网",
-   "burst": 7.0,
-   "amount": 371141513.0,
-   "main_net": -122988.0,
+   "code": "801004",
+   "name": "锂电池",
+   "burst": 8.0,
+   "amount": 96242532.0,
+   "main_net": 420000.0,
+   "src": "爆量L1",
+   "strength": 0.0
+  },
+  {
+   "code": "801351",
+   "name": "科创板",
+   "burst": 6.6,
+   "amount": 186715863.0,
+   "main_net": 682135.0,
+   "src": "爆量L1",
+   "strength": 0.0
+  },
+  {
+   "code": "801519",
+   "name": "汽车类",
+   "burst": 6.3,
+   "amount": 107391181.0,
+   "main_net": 771187.0,
    "src": "爆量L1",
    "strength": 0.0
   },
   {
    "code": "801199",
    "name": "汽车零部件",
-   "burst": 5.8,
-   "amount": 372552720.0,
-   "main_net": 2009910.0,
-   "src": "爆量L1",
-   "strength": 0.0
-  },
-  {
-   "code": "801159",
-   "name": "机器人概念",
-   "burst": 5.5,
-   "amount": 448526438.0,
-   "main_net": -1099740.0,
-   "src": "爆量L2",
-   "strength": 0.0
-  },
-  {
-   "code": "801377",
-   "name": "金刚石概念",
-   "burst": 4.8,
-   "amount": 79738210.0,
-   "main_net": 0.0,
-   "src": "爆量L1",
-   "strength": 0.0
-  },
-  {
-   "code": "801005",
-   "name": "新能源汽车",
    "burst": 4.5,
-   "amount": 153674510.0,
-   "main_net": 328653.0,
+   "amount": 276317503.0,
+   "main_net": 378000.0,
    "src": "爆量L1",
    "strength": 0.0
-  },
-  {
-   "code": "801128",
-   "name": "国产软件",
-   "burst": 4.1,
-   "amount": 258274843.0,
-   "main_net": 355200.0,
-   "src": "爆量L1",
-   "strength": 0.0
-  },
-  {
-   "code": "801087",
-   "name": "风电",
-   "burst": 4.0,
-   "amount": 100214171.0,
-   "main_net": 0.0,
-   "src": "爆量L1",
-   "strength": 0.0
-  },
-  {
-   "code": "801773",
-   "name": "热力",
-   "burst": 0.0,
-   "amount": 75370256.0,
-   "main_net": 8449942.0,
-   "src": "强度",
-   "strength": 577.0
   }
  ],
  "strike": [
   {
-   "code": "000721",
-   "name": "西安饮食",
-   "height": 6,
-   "status": "观察(只看最强)",
-   "reason": "龙头谱系[空间锚(最高连板)] 6连板 | 封单 0.56亿；逆市连板(火种观察) 6板",
-   "tag": null,
-   "bid_pct": null
-  },
-  {
-   "code": "603370",
-   "name": "华新精科",
-   "height": 4,
-   "status": "观察(只看最强)",
-   "reason": "龙头谱系[总龙头] 主线[机器人概念] 8只涨停, 封单 0.88亿；逆市连板(火种观察) 4板",
-   "tag": null,
-   "bid_pct": null
-  },
-  {
-   "code": "603667",
-   "name": "五洲新春",
-   "height": 1,
-   "status": "观察(容量)",
-   "reason": "龙头谱系[中军(机器人概念)] 成交 28.9亿 容量核心",
-   "tag": null,
-   "bid_pct": null
-  },
-  {
-   "code": "001230",
-   "name": "劲旅环境",
-   "height": 2,
-   "status": "观察",
-   "reason": "龙头谱系[补涨/卡位(机器人概念)] 龙头被关时的板块内补涨位",
-   "tag": null,
-   "bid_pct": null
-  },
-  {
-   "code": "600797",
-   "name": "浙大网新",
+   "code": "600719",
+   "name": "大连热电",
    "height": 3,
    "status": "观察(只看最强)",
-   "reason": "龙头谱系[板块龙头(算力)] 主线[算力] 6只涨停, 封单 8.96亿；逆市连板(火种观察) 3板",
+   "reason": "龙头谱系[空间锚(最高连板)] 3连板 | 封单 1.08亿；逆市连板(火种观察) 3板",
+   "tag": null,
+   "bid_pct": null
+  },
+  {
+   "code": "601127",
+   "name": "赛力斯",
+   "height": 1,
+   "status": "观察(容量)",
+   "reason": "龙头谱系[中军(机器人概念)] 成交 24.9亿 容量核心",
+   "tag": null,
+   "bid_pct": null
+  },
+  {
+   "code": "600376",
+   "name": "首开股份",
+   "height": 2,
+   "status": "观察(只看最强)",
+   "reason": "龙头谱系[板块龙头(地产链)] 主线[地产链] 5只涨停, 封单 0.97亿；逆市连板(火种观察) 2板",
+   "tag": null,
+   "bid_pct": null
+  },
+  {
+   "code": "600641",
+   "name": "先导基电",
+   "height": 1,
+   "status": "观察(容量)",
+   "reason": "龙头谱系[中军(地产链)] 成交 31.4亿 容量核心",
+   "tag": null,
+   "bid_pct": null
+  },
+  {
+   "code": "001259",
+   "name": "利仁科技",
+   "height": 2,
+   "status": "观察(火种)",
+   "reason": "逆市连板(火种观察) 2板",
    "tag": null,
    "bid_pct": null
   }
@@ -156,50 +129,50 @@
  "strike_watch": true,
  "bidrank": [
   {
-   "code": "000721",
-   "name": "西安饮食",
-   "height": 5,
-   "bid_pct": 5.47,
-   "turnover": 2.6
-  },
-  {
-   "code": "001230",
-   "name": "劲旅环境",
-   "height": 2,
-   "bid_pct": 0.19,
-   "turnover": 2.26
-  },
-  {
-   "code": "301287",
-   "name": "康力源",
-   "height": 2,
-   "bid_pct": null,
-   "turnover": 1.8748690685724312
-  },
-  {
-   "code": "000409",
-   "name": "云鼎科技",
-   "height": 2,
-   "bid_pct": 0.0,
-   "turnover": 1.78
-  },
-  {
-   "code": "603191",
-   "name": "望变电气",
+   "code": "600719",
+   "name": "大连热电",
    "height": 3,
-   "bid_pct": 7.17,
-   "turnover": 1.77
+   "bid_pct": 8.58,
+   "turnover": 3.9782885391297076
+  },
+  {
+   "code": "600376",
+   "name": "首开股份",
+   "height": 2,
+   "bid_pct": 10.07,
+   "turnover": 1.36
+  },
+  {
+   "code": "001259",
+   "name": "利仁科技",
+   "height": 2,
+   "bid_pct": 4.75,
+   "turnover": 1.32
+  },
+  {
+   "code": "001212",
+   "name": "中旗新材",
+   "height": 2,
+   "bid_pct": -4.68,
+   "turnover": 0.65
+  },
+  {
+   "code": "002364",
+   "name": "中恒电气",
+   "height": 2,
+   "bid_pct": -3.38,
+   "turnover": 0.63
   }
  ],
  "regime": {
-  "regime": "主线",
-  "relay": 0.2631578947368421,
-  "max_board": 5,
-  "top1_days": 1,
+  "regime": "电风扇",
+  "relay": 0.12,
+  "max_board": 3,
+  "top1_days": 2,
   "detail": [
-   "昨日再板率26%",
-   "最高5板",
-   "TOP1连续1日"
+   "昨日再板率12%",
+   "最高3板",
+   "TOP1连续2日"
   ]
  },
  "cycle": {
@@ -208,61 +181,42 @@
   "gate": "closed",
   "mainlines": [
    "机器人概念",
-   "算力",
-   "绿色电力",
-   "电力",
+   "地产链",
    "汽车零部件",
-   "DeepSeek"
+   "固态电池",
+   "先进封装"
   ],
   "leaders": [
    {
-    "code": "000721",
-    "name": "西安饮食",
-    "pid": 6,
+    "code": "600719",
+    "name": "大连热电",
+    "pid": 3,
     "role": "空间锚(最高连板)"
    },
    {
-    "code": "603370",
-    "name": "华新精科",
-    "pid": 4,
-    "role": "总龙头"
-   },
-   {
-    "code": "603667",
-    "name": "五洲新春",
+    "code": "601127",
+    "name": "赛力斯",
     "pid": 1,
     "role": "中军(机器人概念)"
    },
    {
-    "code": "001230",
-    "name": "劲旅环境",
+    "code": "600376",
+    "name": "首开股份",
     "pid": 2,
-    "role": "补涨/卡位(机器人概念)"
+    "role": "板块龙头(地产链)"
    },
    {
-    "code": "600797",
-    "name": "浙大网新",
-    "pid": 3,
-    "role": "板块龙头(算力)"
-   },
-   {
-    "code": "000409",
-    "name": "云鼎科技",
-    "pid": 2,
-    "role": "中军(算力)"
-   },
-   {
-    "code": "000818",
-    "name": "航锦科技",
-    "pid": 2,
-    "role": "补涨/卡位(算力)"
+    "code": "600641",
+    "name": "先导基电",
+    "pid": 1,
+    "role": "中军(地产链)"
    }
   ]
  },
  "empty_reason": "",
  "stats": {
-  "pool": 261,
-  "boards": 9,
+  "pool": 301,
+  "boards": 6,
   "genes": 0
  },
  "candidates": [],
