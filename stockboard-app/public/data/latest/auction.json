@@ -1,5 +1,5 @@
 {
- "date": "2026-12-18",
+ "date": "2026-12-21",
  "generated_at": "09:25",
  "env": {
   "pass": true,
@@ -7,246 +7,156 @@
    "环境正常"
   ],
   "data": {
-   "strong": 48,
+   "strong": 33,
    "lbgd": 3,
    "capacity_ratio": null,
-   "red_ratio": 0.8906068805566293,
+   "red_ratio": 0.5042847725774555,
    "bid_count": [
-    145,
-    148,
+    114,
+    91,
     50,
-    26,
-    4
+    10,
+    7
    ],
-   "bid_total": "137亿",
-   "bid_total_prev": "121亿"
+   "bid_total": "106亿",
+   "bid_total_prev": "137亿"
   }
  },
  "boards": [
   {
    "code": "801001",
    "name": "芯片",
-   "burst": 18.3,
-   "amount": 2231245611.0,
-   "main_net": 67231009.0,
+   "burst": 5.0,
+   "amount": 755457798.0,
+   "main_net": 112531221.0,
    "src": "爆量L1",
    "strength": 0.0
   },
   {
-   "code": "801045",
-   "name": "医药",
-   "burst": 13.5,
-   "amount": 225242900.0,
-   "main_net": -19091995.0,
-   "src": "爆量L1",
-   "strength": 0.0
-  },
-  {
-   "code": "801351",
-   "name": "科创板",
-   "burst": 13.5,
-   "amount": 476237555.0,
-   "main_net": 12054130.0,
+   "code": "801159",
+   "name": "机器人概念",
+   "burst": 5.0,
+   "amount": 457228536.0,
+   "main_net": 87441341.0,
    "src": "爆量+强度",
-   "strength": 129.0
+   "strength": 369.0
   },
   {
-   "code": "801660",
-   "name": "通信",
-   "burst": 10.1,
-   "amount": 830299418.0,
-   "main_net": 19661380.0,
-   "src": "爆量+强度",
-   "strength": 121.0
-  },
-  {
-   "code": "801199",
-   "name": "汽车零部件",
-   "burst": 8.0,
-   "amount": 507910978.0,
-   "main_net": 9892623.0,
+   "code": "801070",
+   "name": "光伏",
+   "burst": 4.0,
+   "amount": 68644038.0,
+   "main_net": 9338846.0,
    "src": "爆量L1",
    "strength": 0.0
   },
   {
-   "code": "801074",
-   "name": "核电",
-   "burst": 7.5,
-   "amount": 91308396.0,
-   "main_net": -5759823.0,
-   "src": "爆量L1",
-   "strength": 0.0
-  },
-  {
-   "code": "801723",
-   "name": "创新药",
-   "burst": 7.0,
-   "amount": 95222846.0,
-   "main_net": -8616134.0,
-   "src": "爆量L1",
-   "strength": 0.0
-  },
-  {
-   "code": "801073",
-   "name": "网络安全",
-   "burst": 6.5,
-   "amount": 281694238.0,
-   "main_net": 63441819.0,
-   "src": "爆量L1",
-   "strength": 0.0
-  },
-  {
-   "code": "801369",
-   "name": "病毒防治",
-   "burst": 6.5,
-   "amount": 106123759.0,
-   "main_net": 15052537.0,
-   "src": "爆量L1",
-   "strength": 0.0
-  },
-  {
-   "code": "801020",
-   "name": "疫苗概念",
-   "burst": 6.0,
-   "amount": 46888253.0,
-   "main_net": 1117909.0,
-   "src": "爆量L1",
-   "strength": 0.0
-  },
-  {
-   "code": "801878",
-   "name": "端侧AI",
+   "code": "801115",
+   "name": "海南",
    "burst": 0.0,
-   "amount": 2154047817.0,
-   "main_net": 72285114.0,
+   "amount": 298839722.0,
+   "main_net": 2981833.0,
    "src": "强度",
-   "strength": 1123.0
+   "strength": 1028.0
   },
   {
    "code": "801584",
    "name": "数字经济",
    "burst": 0.0,
-   "amount": 4859306663.0,
-   "main_net": 103504847.0,
+   "amount": 3737956611.0,
+   "main_net": 19178688.0,
    "src": "强度",
-   "strength": 476.0
+   "strength": 900.0
   },
   {
-   "code": "801248",
-   "name": "智能驾驶",
+   "code": "801878",
+   "name": "端侧AI",
    "burst": 0.0,
-   "amount": 3388835989.0,
-   "main_net": 500312.0,
+   "amount": 1466959493.0,
+   "main_net": 2767130.0,
    "src": "强度",
-   "strength": 436.0
+   "strength": 536.0
   },
   {
-   "code": "801377",
-   "name": "金刚石概念",
+   "code": "801250",
+   "name": "并购重组",
    "burst": 0.0,
-   "amount": 81545281.0,
-   "main_net": 1028136.0,
+   "amount": 1887360181.0,
+   "main_net": 2956268.0,
    "src": "强度",
-   "strength": 171.0
+   "strength": 504.0
   },
   {
-   "code": "801216",
-   "name": "PCB概念",
+   "code": "803023",
+   "name": "AI应用",
    "burst": 0.0,
-   "amount": 1274501547.0,
-   "main_net": 5303290.0,
+   "amount": 2223067141.0,
+   "main_net": 38778011.0,
    "src": "强度",
-   "strength": 143.0
+   "strength": 256.0
   },
   {
-   "code": "801694",
-   "name": "非金属材料",
+   "code": "801210",
+   "name": "操作系统",
    "burst": 0.0,
-   "amount": 218146690.0,
-   "main_net": 1808890.0,
+   "amount": 413259750.0,
+   "main_net": 5705532.0,
    "src": "强度",
-   "strength": 139.0
+   "strength": 99.0
+  },
+  {
+   "code": "801128",
+   "name": "国产软件",
+   "burst": 0.0,
+   "amount": 706457842.0,
+   "main_net": 19364810.0,
+   "src": "强度",
+   "strength": 60.0
   },
   {
    "code": "801086",
    "name": "玻璃",
    "burst": 0.0,
-   "amount": 67799623.0,
-   "main_net": 2790084.0,
+   "amount": 81667246.0,
+   "main_net": 142500.0,
    "src": "强度",
-   "strength": 133.0
+   "strength": 44.0
   },
   {
-   "code": "801411",
-   "name": "柔性屏",
+   "code": "801359",
+   "name": "华为海思",
    "burst": 0.0,
-   "amount": 349035061.0,
-   "main_net": 224614.0,
+   "amount": 143013570.0,
+   "main_net": 376991.0,
    "src": "强度",
-   "strength": 129.0
+   "strength": 43.0
   },
   {
-   "code": "801433",
-   "name": "光学镜头",
+   "code": "801611",
+   "name": "虚拟人",
    "burst": 0.0,
-   "amount": 73657482.0,
-   "main_net": 2145573.0,
+   "amount": 403666768.0,
+   "main_net": 389840.0,
    "src": "强度",
-   "strength": 126.0
-  },
-  {
-   "code": "801920",
-   "name": "硫化物",
-   "burst": 0.0,
-   "amount": 64175791.0,
-   "main_net": 39744.0,
-   "src": "强度",
-   "strength": 117.0
+   "strength": 42.0
   }
  ],
  "strike": [
   {
-   "code": "600376",
-   "name": "首开股份",
-   "height": 4,
-   "status": "可做(低吸)",
-   "reason": "龙头谱系[空间锚(最高连板)] 4连板 | 封单 1.16亿",
+   "code": "000881",
+   "name": "中广核技",
+   "height": 2,
+   "status": "可做(矩阵谨慎)",
+   "reason": "龙头谱系[总龙头] 主线[核电] 3只涨停, 封单 0.28亿",
    "tag": null,
    "bid_pct": null
   },
   {
-   "code": "002045",
-   "name": "国光电器",
+   "code": "000573",
+   "name": "粤宏远Ａ",
    "height": 2,
-   "status": "可做(低吸)",
-   "reason": "龙头谱系[板块龙头(端侧AI)] 主线[端侧AI] 6只涨停, 封单 1.76亿",
-   "tag": null,
-   "bid_pct": null
-  },
-  {
-   "code": "002888",
-   "name": "惠威科技",
-   "height": 2,
-   "status": "可做(首板套利)",
-   "reason": "1进2: 昨日首板, 今竞价 +3.7%；首板试错: 主线首板, 今竞价 +3.7%",
-   "tag": null,
-   "bid_pct": null
-  },
-  {
-   "code": "002969",
-   "name": "嘉美包装",
-   "height": 2,
-   "status": "可做(首板套利)",
-   "reason": "1进2: 昨日首板, 今竞价 +1.6%；首板试错: 主线首板, 今竞价 +1.6%",
-   "tag": null,
-   "bid_pct": null
-  },
-  {
-   "code": "600850",
-   "name": "电科数字",
-   "height": 2,
-   "status": "可做(首板套利)",
-   "reason": "1进2: 昨日首板, 今竞价 +2.2%；首板试错: 主线首板, 今竞价 +2.2%",
+   "status": "可做(矩阵谨慎)",
+   "reason": "龙头谱系[板块龙头(机器人概念)] 主线[机器人概念] 3只涨停, 封单 0.46亿",
    "tag": null,
    "bid_pct": null
   }
@@ -254,95 +164,101 @@
  "strike_watch": false,
  "bidrank": [
   {
-   "code": "000586",
-   "name": "汇源通信",
-   "height": 2,
-   "bid_pct": 9.95,
-   "turnover": 3.8
-  },
-  {
-   "code": "300608",
-   "name": "思特奇",
-   "height": 2,
-   "bid_pct": 1.4,
-   "turnover": 2.51
-  },
-  {
-   "code": "600376",
-   "name": "首开股份",
-   "height": 4,
-   "bid_pct": 8.88,
-   "turnover": 2.026841251695191
-  },
-  {
-   "code": "002467",
-   "name": "二六三",
-   "height": 2,
-   "bid_pct": -1.88,
-   "turnover": 1.47
-  },
-  {
    "code": "002045",
    "name": "国光电器",
+   "height": 3,
+   "bid_pct": 6.98,
+   "turnover": 3.17
+  },
+  {
+   "code": "002724",
+   "name": "海洋王",
    "height": 2,
-   "bid_pct": 9.97,
-   "turnover": 1.2
+   "bid_pct": 1.81,
+   "turnover": 1.62
+  },
+  {
+   "code": "000586",
+   "name": "汇源通信",
+   "height": 3,
+   "bid_pct": -1.29,
+   "turnover": 1.59
+  },
+  {
+   "code": "002660",
+   "name": "茂硕电源",
+   "height": 2,
+   "bid_pct": -1.87,
+   "turnover": 1.36
+  },
+  {
+   "code": "603578",
+   "name": "三星新材",
+   "height": 2,
+   "bid_pct": null,
+   "turnover": 1.3082235383243097
   }
  ],
  "regime": {
   "regime": "过渡",
-  "relay": 0.25,
-  "max_board": 4,
-  "top1_days": 2,
+  "relay": 0.20833333333333334,
+  "max_board": 3,
+  "top1_days": 3,
   "detail": [
-   "昨日再板率25%",
-   "最高4板",
-   "TOP1连续2日"
+   "昨日再板率21%",
+   "最高3板",
+   "TOP1连续3日"
   ]
  },
  "cycle": {
-  "stage": "启动",
+  "stage": "分歧",
   "confidence": 7,
-  "gate": "off",
+  "gate": "half",
   "mainlines": [
+   "核电",
    "机器人概念",
-   "端侧AI",
-   "AI应用",
-   "算力",
-   "汽车零部件",
-   "网络安全"
+   "量子科技",
+   "免税",
+   "旅游",
+   "电力"
   ],
   "leaders": [
    {
-    "code": "600376",
-    "name": "首开股份",
-    "pid": 4,
+    "code": "002045",
+    "name": "国光电器",
+    "pid": 3,
     "role": "空间锚(最高连板)"
    },
    {
-    "code": "000678",
-    "name": "襄阳轴承",
+    "code": "000881",
+    "name": "中广核技",
+    "pid": 2,
+    "role": "总龙头"
+   },
+   {
+    "code": "002724",
+    "name": "海洋王",
+    "pid": 2,
+    "role": "中军(核电)"
+   },
+   {
+    "code": "000573",
+    "name": "粤宏远Ａ",
+    "pid": 2,
+    "role": "板块龙头(机器人概念)"
+   },
+   {
+    "code": "002031",
+    "name": "巨轮智能",
     "pid": 1,
     "role": "中军(机器人概念)"
-   },
-   {
-    "code": "002045",
-    "name": "国光电器",
-    "pid": 2,
-    "role": "板块龙头(端侧AI)"
-   },
-   {
-    "code": "300638",
-    "name": "广和通",
-    "pid": 1,
-    "role": "中军(端侧AI)"
    }
   ]
  },
  "empty_reason": "",
  "stats": {
-  "pool": 528,
-  "boards": 20,
+  "pool": 348,
+  "boards": 13,
   "genes": 0
  },
  "candidates": [],
