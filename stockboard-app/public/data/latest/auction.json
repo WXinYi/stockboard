@@ -1,5 +1,5 @@
 {
- "date": "2026-12-24",
+ "date": "2026-12-25",
  "generated_at": "09:25",
  "env": {
   "pass": true,
@@ -7,198 +7,153 @@
    "环境正常"
   ],
   "data": {
-   "strong": 40,
-   "lbgd": 3,
+   "strong": 29,
+   "lbgd": 4,
    "capacity_ratio": null,
-   "red_ratio": 0.7024539877300614,
+   "red_ratio": 0.4024127531236536,
    "bid_count": [
-    110,
-    66,
+    112,
+    84,
     50,
-    2,
-    8
+    3,
+    10
    ],
-   "bid_total": "85亿",
-   "bid_total_prev": "99亿"
+   "bid_total": "98亿",
+   "bid_total_prev": "85亿"
   }
  },
  "boards": [
   {
-   "code": "801001",
-   "name": "芯片",
-   "burst": 13.5,
-   "amount": 771038649.0,
-   "main_net": 18019682.0,
-   "src": "爆量+强度",
-   "strength": 393.0
+   "code": "801159",
+   "name": "机器人概念",
+   "burst": 14.0,
+   "amount": 391906092.0,
+   "main_net": 324046.0,
+   "src": "爆量L2",
+   "strength": 0.0
   },
   {
-   "code": "801222",
-   "name": "光刻胶",
-   "burst": 5.0,
-   "amount": 54450513.0,
+   "code": "801062",
+   "name": "军工",
+   "burst": 9.5,
+   "amount": 109695965.0,
    "main_net": 0.0,
+   "src": "爆量L1",
+   "strength": 0.0
+  },
+  {
+   "code": "801199",
+   "name": "汽车零部件",
+   "burst": 9.0,
+   "amount": 300289754.0,
+   "main_net": 2513442.0,
+   "src": "爆量L1",
+   "strength": 0.0
+  },
+  {
+   "code": "801001",
+   "name": "芯片",
+   "burst": 7.5,
+   "amount": 452509679.0,
+   "main_net": 106990638.0,
+   "src": "爆量L1",
+   "strength": 0.0
+  },
+  {
+   "code": "801542",
+   "name": "工业母机",
+   "burst": 7.0,
+   "amount": 215639477.0,
+   "main_net": -1643499.0,
+   "src": "爆量L1",
+   "strength": 0.0
+  },
+  {
+   "code": "801511",
+   "name": "新型工业化",
+   "burst": 5.5,
+   "amount": 76673207.0,
+   "main_net": -1051275.0,
+   "src": "爆量L1",
+   "strength": 0.0
+  },
+  {
+   "code": "801065",
+   "name": "注册制次新股",
+   "burst": 5.0,
+   "amount": 320139794.0,
+   "main_net": 106295717.0,
    "src": "爆量L1",
    "strength": 0.0
   },
   {
    "code": "801004",
    "name": "锂电池",
-   "burst": 4.5,
-   "amount": 138236683.0,
-   "main_net": -120117.0,
-   "src": "爆量L1",
-   "strength": 0.0
-  },
-  {
-   "code": "801178",
-   "name": "储能",
-   "burst": 4.5,
-   "amount": 95212504.0,
-   "main_net": -2119278.0,
-   "src": "爆量L1",
-   "strength": 0.0
-  },
-  {
-   "code": "801042",
-   "name": "染料",
-   "burst": 4.3,
-   "amount": 86452534.0,
-   "main_net": 0.0,
-   "src": "爆量L1",
-   "strength": 0.0
-  },
-  {
-   "code": "801235",
-   "name": "化工",
    "burst": 4.0,
-   "amount": 94781093.0,
-   "main_net": 2105892.0,
+   "amount": 83016186.0,
+   "main_net": 6333412.0,
    "src": "爆量L1",
    "strength": 0.0
   },
   {
-   "code": "801069",
-   "name": "家电",
+   "code": "801016",
+   "name": "稀土永磁",
    "burst": 0.0,
-   "amount": 429091170.0,
-   "main_net": 3956181.0,
+   "amount": 248958854.0,
+   "main_net": 5439788.0,
    "src": "强度",
-   "strength": 521.0
+   "strength": 52.0
   },
   {
-   "code": "801313",
-   "name": "金融概念",
+   "code": "801027",
+   "name": "银行",
    "burst": 0.0,
-   "amount": 1402500725.0,
-   "main_net": 20070671.0,
+   "amount": 94072506.0,
+   "main_net": 3171905.0,
    "src": "强度",
-   "strength": 518.0
+   "strength": 2.0
   },
   {
-   "code": "803029",
-   "name": "物理AI",
+   "code": "801071",
+   "name": "保险",
    "burst": 0.0,
-   "amount": 429902444.0,
-   "main_net": 177300.0,
+   "amount": 9183262.0,
+   "main_net": 1511762.0,
    "src": "强度",
-   "strength": 357.0
-  },
-  {
-   "code": "801045",
-   "name": "医药",
-   "burst": 0.0,
-   "amount": 705981925.0,
-   "main_net": 36270216.0,
-   "src": "强度",
-   "strength": 167.0
-  },
-  {
-   "code": "801210",
-   "name": "操作系统",
-   "burst": 0.0,
-   "amount": 450961950.0,
-   "main_net": 5356585.0,
-   "src": "强度",
-   "strength": 60.0
-  },
-  {
-   "code": "801493",
-   "name": "光储充一体化",
-   "burst": 0.0,
-   "amount": 29587073.0,
-   "main_net": 3161124.0,
-   "src": "强度",
-   "strength": 60.0
-  },
-  {
-   "code": "801445",
-   "name": "元器件",
-   "burst": 0.0,
-   "amount": 154315537.0,
-   "main_net": 1653854.0,
-   "src": "强度",
-   "strength": 56.0
-  },
-  {
-   "code": "801216",
-   "name": "PCB概念",
-   "burst": 0.0,
-   "amount": 354464776.0,
-   "main_net": 980925.0,
-   "src": "强度",
-   "strength": 56.0
-  },
-  {
-   "code": "801657",
-   "name": "减速器",
-   "burst": 0.0,
-   "amount": 441600916.0,
-   "main_net": 8323586.0,
-   "src": "强度",
-   "strength": 55.0
-  },
-  {
-   "code": "801095",
-   "name": "游戏",
-   "burst": 0.0,
-   "amount": 128942548.0,
-   "main_net": 6136039.0,
-   "src": "强度",
-   "strength": 53.0
+   "strength": 0.0
   }
  ],
  "strike": [
   {
-   "code": "000573",
-   "name": "粤宏远Ａ",
-   "height": 5,
+   "code": "002101",
+   "name": "广东鸿图",
+   "height": 3,
    "status": "观察(只看最强)",
-   "reason": "龙头谱系[空间锚(最高连板)] 5连板 | 封单 2.34亿；逆市连板(火种观察) 5板",
+   "reason": "龙头谱系[空间锚(最高连板)] 3连板 | 机器人概念主线空间龙, 封单 1.69亿；逆市连板(火种观察) 3板",
    "tag": null,
    "bid_pct": null
   },
   {
-   "code": "002086",
-   "name": "东方海洋",
-   "height": 1,
-   "status": "观察(容量)",
-   "reason": "龙头谱系[中军(农业)] 成交 31.0亿 容量核心",
-   "tag": null,
-   "bid_pct": null
-  },
-  {
-   "code": "000795",
-   "name": "英洛华",
+   "code": "002104",
+   "name": "恒宝股份",
    "height": 2,
    "status": "观察(只看最强)",
-   "reason": "龙头谱系[板块龙头(并购重组)] 主线[并购重组] 3只涨停, 封单 0.55亿；逆市连板(火种观察) 2板",
+   "reason": "龙头谱系[板块龙头(量子科技)] 主线[量子科技] 5只涨停, 封单 3.11亿；逆市连板(火种观察) 2板",
    "tag": null,
    "bid_pct": null
   },
   {
-   "code": "002918",
-   "name": "蒙娜丽莎",
+   "code": "002017",
+   "name": "东信和平",
+   "height": 2,
+   "status": "观察(容量)",
+   "reason": "龙头谱系[中军(量子科技)] 成交 21.9亿 容量核心",
+   "tag": null,
+   "bid_pct": null
+  },
+  {
+   "code": "002005",
+   "name": "德豪润达",
    "height": 2,
    "status": "观察(火种)",
    "reason": "逆市连板(火种观察) 2板",
@@ -206,8 +161,8 @@
    "bid_pct": null
   },
   {
-   "code": "002101",
-   "name": "广东鸿图",
+   "code": "002969",
+   "name": "嘉美包装",
    "height": 2,
    "status": "观察(火种)",
    "reason": "逆市连板(火种观察) 2板",
@@ -218,50 +173,50 @@
  "strike_watch": true,
  "bidrank": [
   {
-   "code": "000573",
-   "name": "粤宏远Ａ",
-   "height": 5,
-   "bid_pct": 7.11,
-   "turnover": 2.3
+   "code": "603221",
+   "name": "爱丽家居",
+   "height": 2,
+   "bid_pct": 1.41,
+   "turnover": 4.260735585514518
   },
   {
-   "code": "002918",
-   "name": "蒙娜丽莎",
+   "code": "002104",
+   "name": "恒宝股份",
    "height": 2,
-   "bid_pct": 9.97,
-   "turnover": 1.97
+   "bid_pct": 9.99,
+   "turnover": 3.61
   },
   {
-   "code": "000795",
-   "name": "英洛华",
+   "code": "002969",
+   "name": "嘉美包装",
    "height": 2,
-   "bid_pct": -5.75,
-   "turnover": 1.64
+   "bid_pct": 4.86,
+   "turnover": 3.19
   },
   {
-   "code": "603696",
-   "name": "安记食品",
+   "code": "002017",
+   "name": "东信和平",
    "height": 2,
-   "bid_pct": -2.91,
-   "turnover": 1.5071927116000063
+   "bid_pct": 9.87,
+   "turnover": 1.77
   },
   {
-   "code": "002101",
-   "name": "广东鸿图",
+   "code": "603122",
+   "name": "合富中国",
    "height": 2,
-   "bid_pct": 5.56,
-   "turnover": 0.88
+   "bid_pct": 4.98,
+   "turnover": 1.331263756774169
   }
  ],
  "regime": {
-  "regime": "过渡",
-  "relay": 0.16129032258064516,
-  "max_board": 5,
-  "top1_days": 2,
+  "regime": "电风扇",
+  "relay": 0.25,
+  "max_board": 3,
+  "top1_days": 1,
   "detail": [
-   "昨日再板率16%",
-   "最高5板",
-   "TOP1连续2日"
+   "昨日再板率25%",
+   "最高3板",
+   "TOP1连续1日"
   ]
  },
  "cycle": {
@@ -269,38 +224,38 @@
   "confidence": 7,
   "gate": "closed",
   "mainlines": [
-   "农业",
-   "并购重组",
-   "地产链",
-   "芯片",
-   "家电",
-   "水产品"
+   "机器人概念",
+   "量子科技",
+   "数字经济",
+   "端侧AI",
+   "AI应用",
+   "汽车零部件"
   ],
   "leaders": [
    {
-    "code": "000573",
-    "name": "粤宏远Ａ",
-    "pid": 5,
+    "code": "002101",
+    "name": "广东鸿图",
+    "pid": 3,
     "role": "空间锚(最高连板)"
    },
    {
-    "code": "002086",
-    "name": "东方海洋",
-    "pid": 1,
-    "role": "中军(农业)"
+    "code": "002104",
+    "name": "恒宝股份",
+    "pid": 2,
+    "role": "板块龙头(量子科技)"
    },
    {
-    "code": "000795",
-    "name": "英洛华",
+    "code": "002017",
+    "name": "东信和平",
     "pid": 2,
-    "role": "板块龙头(并购重组)"
+    "role": "中军(量子科技)"
    }
   ]
  },
  "empty_reason": "",
  "stats": {
-  "pool": 324,
-  "boards": 16,
+  "pool": 318,
+  "boards": 11,
   "genes": 0
  },
  "candidates": [],
