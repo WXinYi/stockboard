@@ -1,125 +1,81 @@
 {
- "date": "2026-12-25",
+ "date": "2026-12-28",
  "generated_at": "09:25",
  "env": {
   "pass": true,
   "reasons": [
-   "环境正常"
+   "情绪值18 超区间[25,75](参考: 过低冰点/过高释放亏钱效应)",
+   "红盘占比 18% < 40% (参考)"
   ],
   "data": {
-   "strong": 29,
-   "lbgd": 4,
+   "strong": 18,
+   "lbgd": 3,
    "capacity_ratio": null,
-   "red_ratio": 0.4024127531236536,
+   "red_ratio": 0.17674800082017633,
    "bid_count": [
-    112,
-    84,
+    100,
+    89,
     50,
-    3,
-    10
+    4,
+    16
    ],
-   "bid_total": "98亿",
-   "bid_total_prev": "85亿"
+   "bid_total": "40亿",
+   "bid_total_prev": "98亿"
   }
  },
  "boards": [
   {
-   "code": "801159",
-   "name": "机器人概念",
-   "burst": 14.0,
-   "amount": 391906092.0,
-   "main_net": 324046.0,
-   "src": "爆量L2",
-   "strength": 0.0
-  },
-  {
-   "code": "801062",
-   "name": "军工",
-   "burst": 9.5,
-   "amount": 109695965.0,
-   "main_net": 0.0,
+   "code": "801073",
+   "name": "网络安全",
+   "burst": 9.6,
+   "amount": 667894603.0,
+   "main_net": -289923.0,
    "src": "爆量L1",
    "strength": 0.0
   },
   {
-   "code": "801199",
-   "name": "汽车零部件",
-   "burst": 9.0,
-   "amount": 300289754.0,
-   "main_net": 2513442.0,
+   "code": "801351",
+   "name": "科创板",
+   "burst": 7.5,
+   "amount": 135832193.0,
+   "main_net": -6755445.0,
+   "src": "爆量L1",
+   "strength": 0.0
+  },
+  {
+   "code": "801718",
+   "name": "AI安全",
+   "burst": 7.1,
+   "amount": 210407885.0,
+   "main_net": -8334519.0,
    "src": "爆量L1",
    "strength": 0.0
   },
   {
    "code": "801001",
    "name": "芯片",
-   "burst": 7.5,
-   "amount": 452509679.0,
-   "main_net": 106990638.0,
-   "src": "爆量L1",
-   "strength": 0.0
-  },
-  {
-   "code": "801542",
-   "name": "工业母机",
-   "burst": 7.0,
-   "amount": 215639477.0,
-   "main_net": -1643499.0,
-   "src": "爆量L1",
-   "strength": 0.0
-  },
-  {
-   "code": "801511",
-   "name": "新型工业化",
    "burst": 5.5,
-   "amount": 76673207.0,
-   "main_net": -1051275.0,
+   "amount": 271153244.0,
+   "main_net": -912626.0,
    "src": "爆量L1",
    "strength": 0.0
   },
   {
-   "code": "801065",
-   "name": "注册制次新股",
+   "code": "801369",
+   "name": "病毒防治",
    "burst": 5.0,
-   "amount": 320139794.0,
-   "main_net": 106295717.0,
+   "amount": 73118966.0,
+   "main_net": 1626198.0,
    "src": "爆量L1",
    "strength": 0.0
   },
   {
-   "code": "801004",
-   "name": "锂电池",
+   "code": "801584",
+   "name": "数字经济",
    "burst": 4.0,
-   "amount": 83016186.0,
-   "main_net": 6333412.0,
+   "amount": 228093021.0,
+   "main_net": -1751564.0,
    "src": "爆量L1",
-   "strength": 0.0
-  },
-  {
-   "code": "801016",
-   "name": "稀土永磁",
-   "burst": 0.0,
-   "amount": 248958854.0,
-   "main_net": 5439788.0,
-   "src": "强度",
-   "strength": 52.0
-  },
-  {
-   "code": "801027",
-   "name": "银行",
-   "burst": 0.0,
-   "amount": 94072506.0,
-   "main_net": 3171905.0,
-   "src": "强度",
-   "strength": 2.0
-  },
-  {
-   "code": "801071",
-   "name": "保险",
-   "burst": 0.0,
-   "amount": 9183262.0,
-   "main_net": 1511762.0,
-   "src": "强度",
    "strength": 0.0
   }
  ],
@@ -127,45 +83,45 @@
   {
    "code": "002101",
    "name": "广东鸿图",
-   "height": 3,
+   "height": 4,
    "status": "观察(只看最强)",
-   "reason": "龙头谱系[空间锚(最高连板)] 3连板 | 机器人概念主线空间龙, 封单 1.69亿；逆市连板(火种观察) 3板",
+   "reason": "龙头谱系[空间锚(最高连板)] 4连板 | 封单 2.19亿；逆市连板(火种观察) 4板",
    "tag": null,
    "bid_pct": null
   },
   {
    "code": "002104",
    "name": "恒宝股份",
-   "height": 2,
+   "height": 3,
    "status": "观察(只看最强)",
-   "reason": "龙头谱系[板块龙头(量子科技)] 主线[量子科技] 5只涨停, 封单 3.11亿；逆市连板(火种观察) 2板",
+   "reason": "龙头谱系[总龙头] 主线[量子科技] 4只涨停, 封单 1.57亿；逆市连板(火种观察) 3板",
    "tag": null,
    "bid_pct": null
   },
   {
-   "code": "002017",
-   "name": "东信和平",
-   "height": 2,
+   "code": "603232",
+   "name": "格尔软件",
+   "height": 1,
    "status": "观察(容量)",
-   "reason": "龙头谱系[中军(量子科技)] 成交 21.9亿 容量核心",
+   "reason": "龙头谱系[中军(量子科技)] 成交 16.6亿 容量核心",
    "tag": null,
    "bid_pct": null
   },
   {
-   "code": "002005",
-   "name": "德豪润达",
+   "code": "002212",
+   "name": "天融信",
    "height": 2,
-   "status": "观察(火种)",
-   "reason": "逆市连板(火种观察) 2板",
+   "status": "观察",
+   "reason": "龙头谱系[补涨/卡位(量子科技)] 龙头被关时的板块内补涨位",
    "tag": null,
    "bid_pct": null
   },
   {
-   "code": "002969",
-   "name": "嘉美包装",
-   "height": 2,
-   "status": "观察(火种)",
-   "reason": "逆市连板(火种观察) 2板",
+   "code": "002439",
+   "name": "启明星辰",
+   "height": 1,
+   "status": "观察(容量)",
+   "reason": "龙头谱系[中军(AI应用)] 成交 23.0亿 容量核心",
    "tag": null,
    "bid_pct": null
   }
@@ -173,49 +129,49 @@
  "strike_watch": true,
  "bidrank": [
   {
-   "code": "603221",
-   "name": "爱丽家居",
+   "code": "002101",
+   "name": "广东鸿图",
+   "height": 4,
+   "bid_pct": 3.38,
+   "turnover": 2.93
+  },
+  {
+   "code": "000985",
+   "name": "大庆华科",
    "height": 2,
-   "bid_pct": 1.41,
-   "turnover": 4.260735585514518
+   "bid_pct": -4.91,
+   "turnover": 2.6979709827344753
   },
   {
    "code": "002104",
    "name": "恒宝股份",
-   "height": 2,
-   "bid_pct": 9.99,
-   "turnover": 3.61
+   "height": 3,
+   "bid_pct": 0.0,
+   "turnover": 2.2
   },
   {
-   "code": "002969",
-   "name": "嘉美包装",
-   "height": 2,
-   "bid_pct": 4.86,
-   "turnover": 3.19
+   "code": "603221",
+   "name": "爱丽家居",
+   "height": 3,
+   "bid_pct": -5.43,
+   "turnover": 1.4422537902499897
   },
   {
-   "code": "002017",
-   "name": "东信和平",
+   "code": "600579",
+   "name": "中化装备",
    "height": 2,
-   "bid_pct": 9.87,
-   "turnover": 1.77
-  },
-  {
-   "code": "603122",
-   "name": "合富中国",
-   "height": 2,
-   "bid_pct": 4.98,
-   "turnover": 1.331263756774169
+   "bid_pct": 2.88,
+   "turnover": 1.05
   }
  ],
  "regime": {
   "regime": "电风扇",
-  "relay": 0.25,
-  "max_board": 3,
+  "relay": 0.11290322580645161,
+  "max_board": 4,
   "top1_days": 1,
   "detail": [
-   "昨日再板率25%",
-   "最高3板",
+   "昨日再板率11%",
+   "最高4板",
    "TOP1连续1日"
   ]
  },
@@ -224,38 +180,47 @@
   "confidence": 7,
   "gate": "closed",
   "mainlines": [
-   "机器人概念",
    "量子科技",
-   "数字经济",
-   "端侧AI",
    "AI应用",
-   "汽车零部件"
+   "数字经济"
   ],
   "leaders": [
    {
     "code": "002101",
     "name": "广东鸿图",
-    "pid": 3,
+    "pid": 4,
     "role": "空间锚(最高连板)"
    },
    {
     "code": "002104",
     "name": "恒宝股份",
-    "pid": 2,
-    "role": "板块龙头(量子科技)"
+    "pid": 3,
+    "role": "总龙头"
    },
    {
-    "code": "002017",
-    "name": "东信和平",
-    "pid": 2,
+    "code": "603232",
+    "name": "格尔软件",
+    "pid": 1,
     "role": "中军(量子科技)"
+   },
+   {
+    "code": "002212",
+    "name": "天融信",
+    "pid": 2,
+    "role": "补涨/卡位(量子科技)"
+   },
+   {
+    "code": "002439",
+    "name": "启明星辰",
+    "pid": 1,
+    "role": "中军(AI应用)"
    }
   ]
  },
  "empty_reason": "",
  "stats": {
-  "pool": 318,
-  "boards": 11,
+  "pool": 274,
+  "boards": 6,
   "genes": 0
  },
  "candidates": [],
