@@ -1,117 +1,145 @@
 {
- "date": "2026-12-29",
+ "date": "2026-12-30",
  "generated_at": "09:25",
  "env": {
   "pass": true,
   "reasons": [
-   "环境正常"
+   "情绪值23 超区间[25,75](参考: 过低冰点/过高释放亏钱效应)",
+   "红盘占比 24% < 40% (参考)"
   ],
   "data": {
-   "strong": 28,
-   "lbgd": 2,
+   "strong": 23,
+   "lbgd": 3,
    "capacity_ratio": null,
-   "red_ratio": 0.5240253853127833,
+   "red_ratio": 0.23647932131495228,
    "bid_count": [
-    91,
-    57,
+    103,
+    83,
     50,
     3,
-    13
+    12
    ],
-   "bid_total": "72亿",
-   "bid_total_prev": "103亿"
+   "bid_total": "94亿",
+   "bid_total_prev": "72亿"
   }
  },
  "boards": [
   {
-   "code": "801159",
-   "name": "机器人概念",
-   "burst": 6.5,
-   "amount": 300550842.0,
-   "main_net": 1783364.0,
-   "src": "爆量L2",
-   "strength": 0.0
-  },
-  {
-   "code": "801270",
-   "name": "基础建设",
-   "burst": 4.5,
-   "amount": 94829195.0,
-   "main_net": 194453.0,
+   "code": "801199",
+   "name": "汽车零部件",
+   "burst": 10.5,
+   "amount": 96360709.0,
+   "main_net": -1788304.0,
    "src": "爆量L1",
    "strength": 0.0
   },
   {
-   "code": "803041",
-   "name": "光通信",
-   "burst": 4.0,
-   "amount": 345358081.0,
-   "main_net": 11760277.0,
+   "code": "801069",
+   "name": "家电",
+   "burst": 8.8,
+   "amount": 92176863.0,
+   "main_net": 7464604.0,
    "src": "爆量+强度",
-   "strength": 40.0
+   "strength": 499.0
   },
   {
-   "code": "801004",
-   "name": "锂电池",
-   "burst": 0.0,
-   "amount": 1057681376.0,
-   "main_net": 30282972.0,
-   "src": "强度",
-   "strength": 204.0
-  },
-  {
-   "code": "801184",
-   "name": "包装印刷",
-   "burst": 0.0,
-   "amount": 97633173.0,
-   "main_net": 3352735.0,
-   "src": "强度",
-   "strength": 200.0
+   "code": "801159",
+   "name": "机器人概念",
+   "burst": 7.0,
+   "amount": 154934907.0,
+   "main_net": 15504605.0,
+   "src": "爆量L2",
+   "strength": 0.0
   },
   {
    "code": "801351",
    "name": "科创板",
-   "burst": 0.0,
-   "amount": 638854630.0,
-   "main_net": 490573.0,
-   "src": "强度",
-   "strength": 28.0
+   "burst": 6.5,
+   "amount": 170895118.0,
+   "main_net": -10635626.0,
+   "src": "爆量L1",
+   "strength": 0.0
   },
   {
-   "code": "801216",
-   "name": "PCB概念",
-   "burst": 0.0,
-   "amount": 335415640.0,
-   "main_net": 6273468.0,
-   "src": "强度",
-   "strength": 27.0
+   "code": "801004",
+   "name": "锂电池",
+   "burst": 5.1,
+   "amount": 220368939.0,
+   "main_net": 62713676.0,
+   "src": "爆量L1",
+   "strength": 0.0
   },
   {
-   "code": "801880",
-   "name": "燃气轮机",
-   "burst": 0.0,
-   "amount": 55328168.0,
-   "main_net": 7676.0,
-   "src": "强度",
-   "strength": 13.0
+   "code": "801584",
+   "name": "数字经济",
+   "burst": 5.0,
+   "amount": 54459680.0,
+   "main_net": 6669800.0,
+   "src": "爆量L1",
+   "strength": 0.0
   },
   {
-   "code": "801418",
-   "name": "民营医院",
-   "burst": 0.0,
-   "amount": 52885945.0,
-   "main_net": 568400.0,
-   "src": "强度",
-   "strength": 8.0
+   "code": "801154",
+   "name": "固态电池",
+   "burst": 4.8,
+   "amount": 142323707.0,
+   "main_net": 43513800.0,
+   "src": "爆量L1",
+   "strength": 0.0
+  },
+  {
+   "code": "801085",
+   "name": "人工智能",
+   "burst": 4.3,
+   "amount": 204010555.0,
+   "main_net": 37456303.0,
+   "src": "爆量L1",
+   "strength": 0.0
   }
  ],
  "strike": [
   {
-   "code": "002645",
-   "name": "华宏科技",
+   "code": "002212",
+   "name": "天融信",
+   "height": 4,
+   "status": "可做(低吸)",
+   "reason": "龙头谱系[空间锚(最高连板)] 4连板 | 量子科技主线空间龙, 封单 3.48亿",
+   "tag": null,
+   "bid_pct": null
+  },
+  {
+   "code": "002520",
+   "name": "日发精机",
    "height": 2,
-   "status": "可做(矩阵谨慎)",
-   "reason": "龙头谱系[总龙头] 主线[机器人概念] 5只涨停, 封单 1.08亿",
+   "status": "可做(低吸)",
+   "reason": "龙头谱系[总龙头] 主线[机器人概念] 12只涨停, 封单 0.64亿",
+   "tag": null,
+   "bid_pct": null
+  },
+  {
+   "code": "002593",
+   "name": "日上集团",
+   "height": 2,
+   "status": "可做(首板套利)",
+   "reason": "1进2: 昨日首板, 今竞价 +5.1%",
+   "tag": null,
+   "bid_pct": null
+  },
+  {
+   "code": "000721",
+   "name": "西安饮食",
+   "height": 2,
+   "status": "可做(首板套利)",
+   "reason": "1进2: 昨日首板, 今竞价 +5.8%",
+   "tag": null,
+   "bid_pct": null
+  },
+  {
+   "code": "002439",
+   "name": "启明星辰",
+   "height": 2,
+   "status": "可做(首板套利)",
+   "reason": "1进2: 昨日首板, 今竞价 +3.8%；首板试错: 主线首板, 今竞价 +3.8%",
    "tag": null,
    "bid_pct": null
   }
@@ -119,95 +147,95 @@
  "strike_watch": false,
  "bidrank": [
   {
+   "code": "003016",
+   "name": "欣贺股份",
+   "height": 2,
+   "bid_pct": -7.95,
+   "turnover": 2.6
+  },
+  {
    "code": "002212",
    "name": "天融信",
-   "height": 3,
-   "bid_pct": -0.86,
-   "turnover": 1.53
+   "height": 4,
+   "bid_pct": 7.51,
+   "turnover": 1.55
   },
   {
-   "code": "002235",
-   "name": "安妮股份",
+   "code": "603169",
+   "name": "兰石重装",
    "height": 2,
-   "bid_pct": -4.38,
-   "turnover": 0.97
+   "bid_pct": 7.09,
+   "turnover": 1.4552231164697405
   },
   {
-   "code": "600120",
-   "name": "浙江东方",
+   "code": "002520",
+   "name": "日发精机",
    "height": 2,
-   "bid_pct": -5.71,
-   "turnover": 0.9219330985925515
+   "bid_pct": -3.44,
+   "turnover": 1.33
   },
   {
-   "code": "002645",
-   "name": "华宏科技",
+   "code": "000837",
+   "name": "秦川机床",
    "height": 2,
-   "bid_pct": 2.96,
-   "turnover": 0.82
-  },
-  {
-   "code": "002474",
-   "name": "榕基软件",
-   "height": 2,
-   "bid_pct": -5.91,
-   "turnover": 0.61
+   "bid_pct": 1.43,
+   "turnover": 1.26
   }
  ],
  "regime": {
   "regime": "过渡",
-  "relay": 0.25,
-  "max_board": 3,
-  "top1_days": 2,
+  "relay": 0.1590909090909091,
+  "max_board": 4,
+  "top1_days": 1,
   "detail": [
-   "昨日再板率25%",
-   "最高3板",
-   "TOP1连续2日"
+   "昨日再板率16%",
+   "最高4板",
+   "TOP1连续1日"
   ]
  },
  "cycle": {
-  "stage": "分歧",
+  "stage": "启动",
   "confidence": 7,
-  "gate": "half",
+  "gate": "off",
   "mainlines": [
    "机器人概念",
-   "光通信",
+   "AI应用",
+   "数字经济",
+   "网络安全",
    "量子科技",
-   "光纤概念",
-   "通信",
-   "可控核聚变"
+   "数据安全"
   ],
   "leaders": [
    {
     "code": "002212",
     "name": "天融信",
-    "pid": 3,
+    "pid": 4,
     "role": "空间锚(最高连板)"
    },
    {
-    "code": "002645",
-    "name": "华宏科技",
+    "code": "002520",
+    "name": "日发精机",
     "pid": 2,
     "role": "总龙头"
    },
    {
     "code": "000837",
     "name": "秦川机床",
-    "pid": 1,
+    "pid": 2,
     "role": "中军(机器人概念)"
    },
    {
-    "code": "600105",
-    "name": "永鼎股份",
+    "code": "688561",
+    "name": "奇安信",
     "pid": 1,
-    "role": "中军(光通信)"
+    "role": "中军(AI应用)"
    }
   ]
  },
  "empty_reason": "",
  "stats": {
-  "pool": 290,
-  "boards": 9,
+  "pool": 287,
+  "boards": 8,
   "genes": 0
  },
  "candidates": [],
